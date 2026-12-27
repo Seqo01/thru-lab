@@ -1,0 +1,134 @@
+.sandbox .c-work {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+}
+.c-box {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #151619;
+}
+.c-box > code,
+.edit-lines textarea,
+.page .edit-lines pre {
+  font:
+    14px/1.75 ui-monospace,
+    'Liberation Mono',
+    monospace;
+  white-space: pre;
+  letter-spacing: 0;
+  tab-size: 4;
+  text-align: left;
+  border: 0;
+  padding: 14px 18px;
+  margin: 0;
+  display: block;
+  overflow: auto;
+}
+.c-box > code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #d9d9de;
+}
+.edit-lines {
+  position: relative;
+  border-left: 2px solid var(--accent);
+  background: #202125;
+}
+.edit-lines textarea,
+.page .edit-lines pre {
+  width: 100%;
+  height: 148px;
+  border-radius: 0;
+  background: transparent;
+  scrollbar-width: thin;
+}
+.edit-lines textarea {
+  display: block;
+  resize: none;
+  color: transparent;
+  caret-color: white;
+  outline-offset: -2px;
+}
+.edit-lines textarea::selection {
+  background: #91524a80;
+}
+.page .edit-lines pre {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: #f5f5f6;
+  overflow: hidden;
+}
+.edit-lines:focus-within {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+.page .c-actions {
+  justify-content: start;
+  gap: 22px;
+  margin: 20px 0 12px;
+}
+.page .c-actions .run {
+  margin: 0;
+  width: 130px;
+  color: #fff;
+  min-height: 42px;
+}
+.c-work p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.c-work .inline-link {
+  margin-top: 16px;
+  color: var(--text);
+}
+.c-work .payload {
+  display: block;
+}
+.c-work .comparison-output {
+  border-top: 1px solid var(--line);
+}
+.c-work .comparison-output > div:last-child b {
+  color: #ff887b;
+}
+.page .compiler-error {
+  color: #ff958a;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 200px;
+  overflow: auto;
+}
+@media (max-width: 810px) {
+  .sandbox .c-work {
+    grid-template-columns: 1fr;
+  }
+  .edit-lines textarea,
+  .page .edit-lines pre {
+    font-size: 16px;
+    height: 166px;
+    padding-inline: 10px;
+  }
+  .c-box > code {
+    font-size: 13px;
+  }
+  .page .c-actions {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .page .c-work .metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .page .c-work .comparison-output {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (forced-colors: active) {
+  .edit-lines textarea {
+    color: CanvasText;
+    caret-color: CanvasText;
+  }
+  .page .edit-lines pre {
+    display: none;
+  }
+}

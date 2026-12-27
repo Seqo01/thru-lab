@@ -1,0 +1,39 @@
+{
+  "name": "thru-lab",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": "24.x" },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@connectrpc/connect": "2.4.2",
+    "@connectrpc/connect-web": "2.4.2",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "9.8",
+    "@react-three/postprocessing": "^3.2.2",
+    "@thru/sdk": "0.5.7",
+    "lucide-react": "^1.95.0",
+    "postprocessing": "^6.39.6",
+    "react": "19.2",
+    "react-dom": "19.2",
+    "three": "^0.182.0"
+  },
+  "devDependencies": {
+    "@thru/programs": "0.5.7",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.182.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "5.9",
+    "vite": "^8.4.5"
+  }
+}

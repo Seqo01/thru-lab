@@ -1,0 +1,316 @@
+{
+  "browser": "firefox",
+  "version": "142.0.1",
+  "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+  "node": "v24.24.0",
+  "sizes": {
+    "vendor/cc.wasm": {
+      "bytes": 348977,
+      "br": 102741
+    },
+    "vendor/stddef.h": {
+      "bytes": 260,
+      "br": 152
+    },
+    "vendor/stdint.h": {
+      "bytes": 1253,
+      "br": 357
+    },
+    "compiler.mjs": {
+      "bytes": 950,
+      "br": 437
+    },
+    "wasi.mjs": {
+      "bytes": 5318,
+      "br": 1779
+    },
+    "limits.mjs": {
+      "bytes": 2677,
+      "br": 1043
+    }
+  },
+  "cold": {
+    "asset": {
+      "encoded": 102741,
+      "raw": 348977,
+      "transfer": 103041,
+      "duration": 15
+    },
+    "loadWithFixturesMs": 36,
+    "compilerMs": 22,
+    "compileWorkerMs": 58,
+    "editedCompilerMs": 36,
+    "editedCompileWorkerMs": 77,
+    "editedSingleStepMs": 0,
+    "editedRunWorkerMs": 53,
+    "batch10000Ms": 15,
+    "workflowMs": 276,
+    "compilerMemory": 327680,
+    "programMemory": 65536,
+    "programBytes": 1476,
+    "checks": {
+      "calls": 225,
+      "matches": [
+        {
+          "label": "Initialize(9)",
+          "slot": "12478415",
+          "value": "9",
+          "count": "0"
+        },
+        {
+          "label": "Add(1)",
+          "slot": "13859129",
+          "value": "10",
+          "count": "1"
+        },
+        {
+          "label": "Multiply(20)",
+          "slot": "13859222",
+          "value": "200",
+          "count": "2"
+        },
+        {
+          "label": "Subtract(29)",
+          "slot": "13859269",
+          "value": "171",
+          "count": "3"
+        },
+        {
+          "label": "Reset",
+          "slot": "13859314",
+          "value": "9",
+          "count": "4"
+        },
+        {
+          "label": "Add(3)",
+          "slot": "13859363",
+          "value": "12",
+          "count": "5"
+        },
+        {
+          "label": "Multiply(5)",
+          "slot": "13859435",
+          "value": "60",
+          "count": "6"
+        },
+        {
+          "label": "Add(17)",
+          "slot": "13859516",
+          "value": "77",
+          "count": "7"
+        }
+      ]
+    },
+    "original": "12",
+    "edited": "15"
+  },
+  "median": {
+    "loadWithFixturesMs": 17,
+    "compilerMs": 16,
+    "compileWorkerMs": 42,
+    "editedCompilerMs": 15,
+    "editedCompileWorkerMs": 44,
+    "editedSingleStepMs": 0,
+    "editedRunWorkerMs": 28,
+    "batch10000Ms": 14,
+    "workflowMs": 185
+  },
+  "samples": [
+    {
+      "asset": {
+        "encoded": 102741,
+        "raw": 348977,
+        "transfer": 0,
+        "duration": 4
+      },
+      "loadWithFixturesMs": 19,
+      "compilerMs": 18,
+      "compileWorkerMs": 36,
+      "editedCompilerMs": 15,
+      "editedCompileWorkerMs": 43,
+      "editedSingleStepMs": 0,
+      "editedRunWorkerMs": 28,
+      "batch10000Ms": 12,
+      "workflowMs": 173,
+      "compilerMemory": 327680,
+      "programMemory": 65536,
+      "programBytes": 1476
+    },
+    {
+      "asset": {
+        "encoded": 102741,
+        "raw": 348977,
+        "transfer": 0,
+        "duration": 2
+      },
+      "loadWithFixturesMs": 15,
+      "compilerMs": 12,
+      "compileWorkerMs": 36,
+      "editedCompilerMs": 11,
+      "editedCompileWorkerMs": 32,
+      "editedSingleStepMs": 0,
+      "editedRunWorkerMs": 20,
+      "batch10000Ms": 11,
+      "workflowMs": 144,
+      "compilerMemory": 327680,
+      "programMemory": 65536,
+      "programBytes": 1476
+    },
+    {
+      "asset": {
+        "encoded": 102741,
+        "raw": 348977,
+        "transfer": 0,
+        "duration": 4
+      },
+      "loadWithFixturesMs": 12,
+      "compilerMs": 13,
+      "compileWorkerMs": 36,
+      "editedCompilerMs": 11,
+      "editedCompileWorkerMs": 33,
+      "editedSingleStepMs": 0,
+      "editedRunWorkerMs": 23,
+      "batch10000Ms": 11,
+      "workflowMs": 146,
+      "compilerMemory": 327680,
+      "programMemory": 65536,
+      "programBytes": 1476
+    },
+    {
+      "asset": {
+        "encoded": 102741,
+        "raw": 348977,
+        "transfer": 0,
+        "duration": 2
+      },
+      "loadWithFixturesMs": 17,
+      "compilerMs": 17,
+      "compileWorkerMs": 40,
+      "editedCompilerMs": 13,
+      "editedCompileWorkerMs": 41,
+      "editedSingleStepMs": 0,
+      "editedRunWorkerMs": 28,
+      "batch10000Ms": 15,
+      "workflowMs": 177,
+      "compilerMemory": 327680,
+      "programMemory": 65536,
+      "programBytes": 1476
+    },
+    {
+      "asset": {
+        "encoded": 102741,
+        "raw": 348977,
+        "transfer": 0,
+        "duration": 5
+      },
+      "loadWithFixturesMs": 16,
+      "compilerMs": 18,
+      "compileWorkerMs": 44,
+      "editedCompilerMs": 17,
+      "editedCompileWorkerMs": 53,
+      "editedSingleStepMs": 0,
+      "editedRunWorkerMs": 30,
+      "batch10000Ms": 21,
+      "workflowMs": 204,
+      "compilerMemory": 327680,
+      "programMemory": 65536,
+      "programBytes": 1476
+    },
+    {
+      "asset": {
+        "encoded": 102741,
+        "raw": 348977,
+        "transfer": 0,
+        "duration": 12
+      },
+      "loadWithFixturesMs": 30,
+      "compilerMs": 15,
+      "compileWorkerMs": 42,
+      "editedCompilerMs": 16,
+      "editedCompileWorkerMs": 45,
+      "editedSingleStepMs": 0,
+      "editedRunWorkerMs": 31,
+      "batch10000Ms": 14,
+      "workflowMs": 200,
+      "compilerMemory": 327680,
+      "programMemory": 65536,
+      "programBytes": 1476
+    },
+    {
+      "asset": {
+        "encoded": 102741,
+        "raw": 348977,
+        "transfer": 0,
+        "duration": 3
+      },
+      "loadWithFixturesMs": 23,
+      "compilerMs": 16,
+      "compileWorkerMs": 43,
+      "editedCompilerMs": 19,
+      "editedCompileWorkerMs": 48,
+      "editedSingleStepMs": 0,
+      "editedRunWorkerMs": 33,
+      "batch10000Ms": 16,
+      "workflowMs": 204,
+      "compilerMemory": 327680,
+      "programMemory": 65536,
+      "programBytes": 1476
+    },
+    {
+      "asset": {
+        "encoded": 102741,
+        "raw": 348977,
+        "transfer": 0,
+        "duration": 2
+      },
+      "loadWithFixturesMs": 19,
+      "compilerMs": 16,
+      "compileWorkerMs": 46,
+      "editedCompilerMs": 14,
+      "editedCompileWorkerMs": 44,
+      "editedSingleStepMs": 0,
+      "editedRunWorkerMs": 27,
+      "batch10000Ms": 13,
+      "workflowMs": 185,
+      "compilerMemory": 327680,
+      "programMemory": 65536,
+      "programBytes": 1476
+    },
+    {
+      "asset": {
+        "encoded": 102741,
+        "raw": 348977,
+        "transfer": 0,
+        "duration": 5
+      },
+      "loadWithFixturesMs": 17,
+      "compilerMs": 17,
+      "compileWorkerMs": 44,
+      "editedCompilerMs": 16,
+      "editedCompileWorkerMs": 45,
+      "editedSingleStepMs": 0,
+      "editedRunWorkerMs": 31,
+      "batch10000Ms": 17,
+      "workflowMs": 196,
+      "compilerMemory": 327680,
+      "programMemory": 65536,
+      "programBytes": 1476
+    }
+  ],
+  "cacheHits": 9,
+  "budgets": {
+    "empty": "Enter 1–1024 ASCII characters.",
+    "oversized": "Enter 1–1024 ASCII characters.",
+    "directive": "Use plain C statements without headers, comments or braces.",
+    "diagnosticLimit": "Diagnostic output limit reached.",
+    "badModule": "Invalid or oversized WebAssembly.",
+    "outputLimit": "Invalid module size.",
+    "validModuleWithImport": "Forbidden module section 2",
+    "compilerAsUserProgram": "Invalid module size.",
+    "compilerIntegrity": "Compiler integrity check failed."
+  },
+  "diagnostic": "engine.c(32): expression expected\n        next = s->value + ;\n                          ^\n",
+  "timeout": "run timeout · worker stopped",
+  "timeoutWallMs": 1979,
+  "controls": "Lazy load, syntax error, loop, recovery, manual edit to 18, overflow return, 390 px layout, loopback GET only"
+}

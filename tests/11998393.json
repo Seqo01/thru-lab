@@ -1,0 +1,69 @@
+{
+  "$typeName": "thru.core.v1.Transaction",
+  "signature": {
+    "$typeName": "thru.common.v1.Signature",
+    "value": "W/+jHfqEFR9WJ7OQvCdUoaNbI+JJeKWk96DYatoBrK25ee7gbAMlaGZJUv0Qnv1f9rf0T6KTXvR1Yl1dDvRqCg=="
+  },
+  "header": {
+    "$typeName": "thru.core.v1.TransactionHeader",
+    "version": 1,
+    "flags": 0,
+    "readwriteAccountsCount": 2,
+    "readonlyAccountsCount": 0,
+    "instructionDataSize": 15,
+    "requestedComputeUnits": 300000,
+    "requestedStateUnits": 0,
+    "requestedMemoryUnits": 10000,
+    "expiryAfter": 100,
+    "fee": "0",
+    "nonce": "5",
+    "startSlot": "11998388",
+    "chainId": 0,
+    "feePayerSignature": {
+      "$typeName": "thru.common.v1.Signature",
+      "value": "W/+jHfqEFR9WJ7OQvCdUoaNbI+JJeKWk96DYatoBrK25ee7gbAMlaGZJUv0Qnv1f9rf0T6KTXvR1Yl1dDvRqCg=="
+    },
+    "feePayerPubkey": {
+      "$typeName": "thru.common.v1.Pubkey",
+      "value": "qnBEocyqeQ9KD7/7x/mxQAp7PnoK5TCiDAOYbuUI1o0="
+    },
+    "programPubkey": {
+      "$typeName": "thru.common.v1.Pubkey",
+      "value": "TOKEN7TE2HRGzqz7EjLibc6ieCwuXys5Bhb2+Sq8ZZ8="
+    }
+  },
+  "body": "AQACAAAADwDgkwQAAAAQJwAAAAAAAAAABQAAAAAAAAC0FLcAAAAAAGQAAAACAAAAqnBEocyqeQ9KD7/7x/mxQAp7PnoK5TCiDAOYbuUI1o1M4oQ3tMTYdEbOrPsSMuJtzqJ4LC5fKzkGFvb5Krxln2Ud9iZ0fvnqeKgd1ozBN/P08ThP73n5//ZbLpQl1kKl+oKkE7LZNUrwp2N42GZIDETMZRrC4UVlZMvtY1qwmSwDAwACAAAARAgAAAAAAABb/6Md+oQVH1Yns5C8J1Sho1sj4kl4paT3oNhq2gGsrbl57uBsAyVoZklS/RCe/V/2t/RPopNe9HViXV0O9GoK",
+  "executionResult": {
+    "$typeName": "thru.core.v1.TransactionExecutionResult",
+    "consumedComputeUnits": 21564,
+    "consumedMemoryUnits": 5,
+    "consumedStateUnits": 0,
+    "userErrorCode": "0",
+    "vmError": 0,
+    "executionResult": "0",
+    "pagesUsed": 5,
+    "eventsCount": 1,
+    "eventsSize": 121,
+    "readwriteAccounts": [
+      { "$typeName": "thru.common.v1.Pubkey", "value": "ZR32JnR++ep4qB3WjME38/TxOE/vefn/9lsulCXWQqU=" },
+      { "$typeName": "thru.common.v1.Pubkey", "value": "+oKkE7LZNUrwp2N42GZIDETMZRrC4UVlZMvtY1qwmSw=" }
+    ],
+    "readonlyAccounts": [],
+    "events": [
+      {
+        "$typeName": "thru.core.v1.TransactionEvent",
+        "eventId": "tsW_-jHfqEFR9WJ7OQvCdUoaNbI-JJeKWk96DYatoBrK25ee7gbAMlaGZJUv0Qnv1f9rf0T6KTXvR1Yl1dDvRqCiEA:11998393:168:0:0",
+        "callIdx": 0,
+        "programIdx": 1,
+        "payload": "A/qCpBOy2TVK8KdjeNhmSAxEzGUawuFFZWTL7WNasJksZR32JnR++ep4qB3WjME38/TxOE/vefn/9lsulCXWQqWqcEShzKp5D0oPv/vH+bFACns+egrlMKIMA5hu5QjWjUQIAAAAAAAARBil1OgAAABEGKXU6AAAAA==",
+        "program": {
+          "$typeName": "thru.common.v1.Pubkey",
+          "value": "TOKEN7TE2HRGzqz7EjLibc6ieCwuXys5Bhb2+Sq8ZZ8="
+        }
+      }
+    ],
+    "errorProgramAccIdx": 1
+  },
+  "slot": "11998393",
+  "blockOffset": 168
+}

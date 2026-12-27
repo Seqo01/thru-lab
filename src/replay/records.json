@@ -1,0 +1,366 @@
+[
+  {
+    "signature": "tsdrlK_mhgYx0Hq7l5bxxiKx71KVX89vLJsGh-MQohxmvksR0f5klHSvZmqhD3U3rz6VTlFcCucya7uYW5cbGvDCBH",
+    "slot": "12478415",
+    "blockOffset": 168,
+    "program": "taY3Tybs8MNSsHfJ1HNvLmz_0Vy7bCTHxzgudcueMDDh3V",
+    "payer": "tawdcKEDG0u3Pkp3aZ1ycvpyLRe4uR5vU9qQVh2FXpiBud",
+    "fee": "0",
+    "nonce": "2",
+    "consumedComputeUnits": 38517,
+    "consumedMemoryUnits": 3,
+    "consumedStateUnits": 1,
+    "vmError": 0,
+    "executionResult": "0",
+    "userErrorCode": "0",
+    "eventsCount": 1,
+    "id": "1",
+    "label": "Initialize(9)",
+    "tag": 1,
+    "operand": "9",
+    "before": null,
+    "after": {
+      "initial": "9",
+      "value": "9",
+      "count": "0"
+    },
+    "beforeHex": null,
+    "afterHex": "01c1d70a1031b4bb73e4a77699d7272fa722d17b8b91e6f53da90561d855e9881b01090000000000000009000000000000000000000000000000",
+    "rw": [
+      "tabNHj3TQvoy78DuLrhKwW7b0ImQEmudO-bUECRQgB8gH7"
+    ],
+    "ro": [],
+    "instructionHex": "010200090000000000000068000000c567be0000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "event": {
+      "index": 2,
+      "operation": "Initialize",
+      "operand": "9",
+      "initial": "9",
+      "value": "9",
+      "count": "0",
+      "hex": "01020001090000000000000001090000000000000009000000000000000000000000000000"
+    }
+  },
+  {
+    "signature": "ts4o8Ft-BHa3eeo4RYd_zZ9h8FAJlZTgAcwKBIL5jLIJDGWs3fys4YzX0GVD-vkccWHJMZy4yFOmQ1KzaplfGkCB4u",
+    "slot": "13859129",
+    "blockOffset": 168,
+    "program": "taY3Tybs8MNSsHfJ1HNvLmz_0Vy7bCTHxzgudcueMDDh3V",
+    "payer": "tawdcKEDG0u3Pkp3aZ1ycvpyLRe4uR5vU9qQVh2FXpiBud",
+    "fee": "0",
+    "nonce": "3",
+    "consumedComputeUnits": 37559,
+    "consumedMemoryUnits": 3,
+    "consumedStateUnits": 0,
+    "vmError": 0,
+    "executionResult": "0",
+    "userErrorCode": "0",
+    "eventsCount": 1,
+    "id": "2",
+    "label": "Add(1)",
+    "tag": 2,
+    "operand": "1",
+    "before": {
+      "initial": "9",
+      "value": "9",
+      "count": "0"
+    },
+    "after": {
+      "initial": "9",
+      "value": "10",
+      "count": "1"
+    },
+    "beforeHex": "01c1d70a1031b4bb73e4a77699d7272fa722d17b8b91e6f53da90561d855e9881b01090000000000000009000000000000000000000000000000",
+    "afterHex": "01c1d70a1031b4bb73e4a77699d7272fa722d17b8b91e6f53da90561d855e9881b0109000000000000000a000000000000000100000000000000",
+    "rw": [
+      "tabNHj3TQvoy78DuLrhKwW7b0ImQEmudO-bUECRQgB8gH7"
+    ],
+    "ro": [],
+    "instructionHex": "0202000100000000000000",
+    "event": {
+      "index": 2,
+      "operation": "Add",
+      "operand": "1",
+      "initial": "9",
+      "value": "10",
+      "count": "1",
+      "hex": "0102000201000000000000000109000000000000000a000000000000000100000000000000"
+    }
+  },
+  {
+    "signature": "ts6K8B8dCPXAEvPU4sO4tmDiOF0lmV-bzRO_QQPvSg87UzgPX2ViHEb6EVJd2jVKlKDyCR5SpbjW0dxhVPYpUPAx1q",
+    "slot": "13859222",
+    "blockOffset": 168,
+    "program": "taY3Tybs8MNSsHfJ1HNvLmz_0Vy7bCTHxzgudcueMDDh3V",
+    "payer": "tawdcKEDG0u3Pkp3aZ1ycvpyLRe4uR5vU9qQVh2FXpiBud",
+    "fee": "0",
+    "nonce": "4",
+    "consumedComputeUnits": 37525,
+    "consumedMemoryUnits": 3,
+    "consumedStateUnits": 0,
+    "vmError": 0,
+    "executionResult": "0",
+    "userErrorCode": "0",
+    "eventsCount": 1,
+    "id": "3",
+    "label": "Multiply(20)",
+    "tag": 4,
+    "operand": "20",
+    "before": {
+      "initial": "9",
+      "value": "10",
+      "count": "1"
+    },
+    "after": {
+      "initial": "9",
+      "value": "200",
+      "count": "2"
+    },
+    "beforeHex": "01c1d70a1031b4bb73e4a77699d7272fa722d17b8b91e6f53da90561d855e9881b0109000000000000000a000000000000000100000000000000",
+    "afterHex": "01c1d70a1031b4bb73e4a77699d7272fa722d17b8b91e6f53da90561d855e9881b010900000000000000c8000000000000000200000000000000",
+    "rw": [
+      "tabNHj3TQvoy78DuLrhKwW7b0ImQEmudO-bUECRQgB8gH7"
+    ],
+    "ro": [],
+    "instructionHex": "0402001400000000000000",
+    "event": {
+      "index": 2,
+      "operation": "Multiply",
+      "operand": "20",
+      "initial": "9",
+      "value": "200",
+      "count": "2",
+      "hex": "010200041400000000000000010900000000000000c8000000000000000200000000000000"
+    }
+  },
+  {
+    "signature": "tsDhDixfPhSOJcX7gQ7ehTbU3W8j5DPfnrkMZKWSFDoi1djaRYRMjx-P-gx0bZMk-8_10bu3aLT3QZDcTLxejQBCKH",
+    "slot": "13859269",
+    "blockOffset": 168,
+    "program": "taY3Tybs8MNSsHfJ1HNvLmz_0Vy7bCTHxzgudcueMDDh3V",
+    "payer": "tawdcKEDG0u3Pkp3aZ1ycvpyLRe4uR5vU9qQVh2FXpiBud",
+    "fee": "0",
+    "nonce": "5",
+    "consumedComputeUnits": 37527,
+    "consumedMemoryUnits": 3,
+    "consumedStateUnits": 0,
+    "vmError": 0,
+    "executionResult": "0",
+    "userErrorCode": "0",
+    "eventsCount": 1,
+    "id": "4",
+    "label": "Subtract(29)",
+    "tag": 3,
+    "operand": "29",
+    "before": {
+      "initial": "9",
+      "value": "200",
+      "count": "2"
+    },
+    "after": {
+      "initial": "9",
+      "value": "171",
+      "count": "3"
+    },
+    "beforeHex": "01c1d70a1031b4bb73e4a77699d7272fa722d17b8b91e6f53da90561d855e9881b010900000000000000c8000000000000000200000000000000",
+    "afterHex": "01c1d70a1031b4bb73e4a77699d7272fa722d17b8b91e6f53da90561d855e9881b010900000000000000ab000000000000000300000000000000",
+    "rw": [
+      "tabNHj3TQvoy78DuLrhKwW7b0ImQEmudO-bUECRQgB8gH7"
+    ],
+    "ro": [],
+    "instructionHex": "0302001d00000000000000",
+    "event": {
+      "index": 2,
+      "operation": "Subtract",
+      "operand": "29",
+      "initial": "9",
+      "value": "171",
+      "count": "3",
+      "hex": "010200031d00000000000000010900000000000000ab000000000000000300000000000000"
+    }
+  },
+  {
+    "signature": "tsD9JuRySitHAiZWuX4kPmQXO03ZaVgRzByoShtAskaehngV5wzKwugV5qQ-8JQFh_Ty3T_IxxFbtbdkYpnXAuBB2T",
+    "slot": "13859314",
+    "blockOffset": 414,
+    "program": "taY3Tybs8MNSsHfJ1HNvLmz_0Vy7bCTHxzgudcueMDDh3V",
+    "payer": "tawdcKEDG0u3Pkp3aZ1ycvpyLRe4uR5vU9qQVh2FXpiBud",
+    "fee": "0",
+    "nonce": "6",
+    "consumedComputeUnits": 37443,
+    "consumedMemoryUnits": 3,
+    "consumedStateUnits": 0,
+    "vmError": 0,
+    "executionResult": "0",
+    "userErrorCode": "0",
+    "eventsCount": 1,
+    "id": "5",
+    "label": "Reset",
+    "tag": 5,
+    "operand": "0",
+    "before": {
+      "initial": "9",
+      "value": "171",
+      "count": "3"
+    },
+    "after": {
+      "initial": "9",
+      "value": "9",
+      "count": "4"
+    },
+    "beforeHex": "01c1d70a1031b4bb73e4a77699d7272fa722d17b8b91e6f53da90561d855e9881b010900000000000000ab000000000000000300000000000000",
+    "afterHex": "01c1d70a1031b4bb73e4a77699d7272fa722d17b8b91e6f53da90561d855e9881b01090000000000000009000000000000000400000000000000",
+    "rw": [
+      "tabNHj3TQvoy78DuLrhKwW7b0ImQEmudO-bUECRQgB8gH7"
+    ],
+    "ro": [],
+    "instructionHex": "050200",
+    "event": {
+      "index": 2,
+      "operation": "Reset",
+      "operand": "0",
+      "initial": "9",
+      "value": "9",
+      "count": "4",
+      "hex": "01020005000000000000000001090000000000000009000000000000000400000000000000"
+    }
+  },
+  {
+    "signature": "ts_HFkv-apcehBz0qZa-mLV3yZKR4avsMrAVgCuyVqFMeZXiwVqD__Rpw324TmlnTV860GvsgRdeTfx0M1d97JCSB5",
+    "slot": "13859363",
+    "blockOffset": 168,
+    "program": "taY3Tybs8MNSsHfJ1HNvLmz_0Vy7bCTHxzgudcueMDDh3V",
+    "payer": "tawdcKEDG0u3Pkp3aZ1ycvpyLRe4uR5vU9qQVh2FXpiBud",
+    "fee": "0",
+    "nonce": "7",
+    "consumedComputeUnits": 37529,
+    "consumedMemoryUnits": 3,
+    "consumedStateUnits": 0,
+    "vmError": 0,
+    "executionResult": "0",
+    "userErrorCode": "0",
+    "eventsCount": 1,
+    "id": "6",
+    "label": "Add(3)",
+    "tag": 2,
+    "operand": "3",
+    "before": {
+      "initial": "9",
+      "value": "9",
+      "count": "4"
+    },
+    "after": {
+      "initial": "9",
+      "value": "12",
+      "count": "5"
+    },
+    "beforeHex": "01c1d70a1031b4bb73e4a77699d7272fa722d17b8b91e6f53da90561d855e9881b01090000000000000009000000000000000400000000000000",
+    "afterHex": "01c1d70a1031b4bb73e4a77699d7272fa722d17b8b91e6f53da90561d855e9881b0109000000000000000c000000000000000500000000000000",
+    "rw": [
+      "tabNHj3TQvoy78DuLrhKwW7b0ImQEmudO-bUECRQgB8gH7"
+    ],
+    "ro": [],
+    "instructionHex": "0202000300000000000000",
+    "event": {
+      "index": 2,
+      "operation": "Add",
+      "operand": "3",
+      "initial": "9",
+      "value": "12",
+      "count": "5",
+      "hex": "0102000203000000000000000109000000000000000c000000000000000500000000000000"
+    }
+  },
+  {
+    "signature": "tsYBxVvhFVj3zjcx1_YPvYSs2m4Mty7_wS17VKjJiB0cpm7gZgAKUXEFIDskO5QXN2iMGSha5DKmcKZyWIxNEVAh5x",
+    "slot": "13859435",
+    "blockOffset": 168,
+    "program": "taY3Tybs8MNSsHfJ1HNvLmz_0Vy7bCTHxzgudcueMDDh3V",
+    "payer": "tawdcKEDG0u3Pkp3aZ1ycvpyLRe4uR5vU9qQVh2FXpiBud",
+    "fee": "0",
+    "nonce": "8",
+    "consumedComputeUnits": 37525,
+    "consumedMemoryUnits": 3,
+    "consumedStateUnits": 0,
+    "vmError": 0,
+    "executionResult": "0",
+    "userErrorCode": "0",
+    "eventsCount": 1,
+    "id": "7",
+    "label": "Multiply(5)",
+    "tag": 4,
+    "operand": "5",
+    "before": {
+      "initial": "9",
+      "value": "12",
+      "count": "5"
+    },
+    "after": {
+      "initial": "9",
+      "value": "60",
+      "count": "6"
+    },
+    "beforeHex": "01c1d70a1031b4bb73e4a77699d7272fa722d17b8b91e6f53da90561d855e9881b0109000000000000000c000000000000000500000000000000",
+    "afterHex": "01c1d70a1031b4bb73e4a77699d7272fa722d17b8b91e6f53da90561d855e9881b0109000000000000003c000000000000000600000000000000",
+    "rw": [
+      "tabNHj3TQvoy78DuLrhKwW7b0ImQEmudO-bUECRQgB8gH7"
+    ],
+    "ro": [],
+    "instructionHex": "0402000500000000000000",
+    "event": {
+      "index": 2,
+      "operation": "Multiply",
+      "operand": "5",
+      "initial": "9",
+      "value": "60",
+      "count": "6",
+      "hex": "0102000405000000000000000109000000000000003c000000000000000600000000000000"
+    }
+  },
+  {
+    "signature": "tsuVrTM0B3v4p3N__wCVG2Z3SuEGgP5ed3aWmXGq_O3Ah-lfa3whPGcEMOoqeT3HTNbP0Ipyp7oIBhD-8cQ_wgAB_J",
+    "slot": "13859516",
+    "blockOffset": 168,
+    "program": "taY3Tybs8MNSsHfJ1HNvLmz_0Vy7bCTHxzgudcueMDDh3V",
+    "payer": "tawdcKEDG0u3Pkp3aZ1ycvpyLRe4uR5vU9qQVh2FXpiBud",
+    "fee": "0",
+    "nonce": "9",
+    "consumedComputeUnits": 37529,
+    "consumedMemoryUnits": 3,
+    "consumedStateUnits": 0,
+    "vmError": 0,
+    "executionResult": "0",
+    "userErrorCode": "0",
+    "eventsCount": 1,
+    "id": "8",
+    "label": "Add(17)",
+    "tag": 2,
+    "operand": "17",
+    "before": {
+      "initial": "9",
+      "value": "60",
+      "count": "6"
+    },
+    "after": {
+      "initial": "9",
+      "value": "77",
+      "count": "7"
+    },
+    "beforeHex": "01c1d70a1031b4bb73e4a77699d7272fa722d17b8b91e6f53da90561d855e9881b0109000000000000003c000000000000000600000000000000",
+    "afterHex": "01c1d70a1031b4bb73e4a77699d7272fa722d17b8b91e6f53da90561d855e9881b0109000000000000004d000000000000000700000000000000",
+    "rw": [
+      "tabNHj3TQvoy78DuLrhKwW7b0ImQEmudO-bUECRQgB8gH7"
+    ],
+    "ro": [],
+    "instructionHex": "0202001100000000000000",
+    "event": {
+      "index": 2,
+      "operation": "Add",
+      "operand": "17",
+      "initial": "9",
+      "value": "77",
+      "count": "7",
+      "hex": "0102000211000000000000000109000000000000004d000000000000000700000000000000"
+    }
+  }
+]

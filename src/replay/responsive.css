@@ -1,0 +1,515 @@
+@media (max-height: 850px) and (min-width: 801px) {
+  .mast {
+    height: 64px;
+  }
+  .replay,
+  .page {
+    padding-block: 32px;
+  }
+  .intro {
+    margin-bottom: 23px;
+  }
+  .plot {
+    height: clamp(178px, 27vh, 232px);
+    margin-top: 55px;
+    margin-bottom: 63px;
+  }
+  .chart-bar {
+    padding-top: 19px;
+  }
+  .inspector {
+    margin-top: 28px;
+  }
+  .detail-head {
+    margin-bottom: 19px;
+  }
+  .stats {
+    padding-top: 18px;
+  }
+}
+@media (max-width: 1100px) {
+  :root {
+    --pad: 4vw;
+  }
+  .mast .wrap {
+    gap: 22px;
+  }
+  nav {
+    margin-left: 5px;
+    gap: 18px;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .stats > button {
+    padding-left: 2vw;
+  }
+  .stats b {
+    font-size: 18px;
+  }
+  .verification b {
+    font-size: 15px;
+  }
+  .axis {
+    font-size: 12px;
+  }
+  .plot {
+    margin-left: 9.5%;
+  }
+  .number {
+    font-size: 12px;
+  }
+}
+@media (max-width: 980px) {
+  .lookup {
+    width: 35px;
+    min-width: 35px;
+    justify-content: center;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    border: 0;
+  }
+  .lookup span,
+  .lookup kbd {
+    display: none;
+  }
+  .lookup svg {
+    width: 19px;
+    height: 19px;
+  }
+  .mast .wrap {
+    gap: 17px;
+  }
+  .stats > button {
+    font-size: 12px;
+    padding-left: 1.9vw;
+  }
+  .stats small {
+    font-size: 11px;
+  }
+  .stats b {
+    gap: 6px;
+    font-size: 17px;
+  }
+  .verification b {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .chart-bar {
+    padding-inline: 20px;
+  }
+  .axis {
+    font-size: 11px;
+    padding-inline: 4px;
+  }
+  .highlight .number {
+    font-size: 12px;
+    padding: 3px 6px;
+  }
+}
+@media (max-width: 800px) {
+  :root {
+    --pad: 22px;
+  }
+  .network {
+    font-size: 12px;
+    gap: 7px;
+  }
+  nav a {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .brand {
+    font-size: 19px;
+    gap: 6px;
+  }
+  .brand img {
+    width: 28px;
+  }
+  .intro {
+    margin-bottom: 22px;
+  }
+  .controls {
+    gap: 6px;
+  }
+  .play {
+    height: 37px;
+    width: 85px;
+  }
+  .replay,
+  .page {
+    padding-top: 30px;
+  }
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 25px;
+  }
+  .stats > button {
+    padding-left: 4.5vw;
+  }
+  .stats > button:nth-child(4) {
+    border: 0;
+    padding-left: 0;
+  }
+  .stats b {
+    font-size: 18px;
+    margin-top: 5px;
+  }
+  .verification b {
+    font-size: 15px;
+  }
+  .gridline span {
+    font-size: 10px;
+    right: calc(100% + 7px);
+  }
+  .plot {
+    margin-left: 10%;
+    margin-top: 54px;
+  }
+  .axis {
+    font-size: 10px;
+    letter-spacing: -0.03em;
+  }
+  .switcher button {
+    font-size: 12px;
+    padding-inline: 9px;
+  }
+  .view-tools > span {
+    font-size: 12px;
+  }
+}
+@media (max-width: 715px) {
+  .mast {
+    height: 106px;
+  }
+  .mast .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    gap: 0 16px;
+    padding-top: 11px;
+  }
+  .mast nav {
+    width: 100%;
+    order: 4;
+    height: 50px;
+    margin-top: 10px;
+    margin-left: 0;
+    justify-content: space-between;
+    gap: 0;
+  }
+  nav a {
+    font-size: 14px;
+    gap: 7px;
+  }
+  .intro {
+    align-items: start;
+    flex-direction: column;
+    gap: 21px;
+  }
+  .controls {
+    width: 100%;
+    justify-content: center;
+    gap: 20px;
+    position: relative;
+  }
+  .speed {
+    position: absolute;
+    right: 0;
+    border: 0;
+  }
+  .controls:before {
+    content: attr(data-position);
+    font-size: 12px;
+    color: var(--dim);
+    position: absolute;
+    left: 0;
+    font-weight: 500;
+  }
+  .controls .icon {
+    width: 26px;
+  }
+  .axis span {
+    display: none;
+  }
+  .axis small {
+    display: block;
+    font-size: 11px;
+  }
+  .axis {
+    top: calc(100% + 12px);
+    padding: 1px 5px;
+  }
+  .plot {
+    margin: 55px 8% 51px 11%;
+  }
+  .plot.compute .point:not(.highlight) .number {
+    display: none;
+  }
+  .plot.compute .highlight .number {
+    font-size: 11px;
+  }
+  .plot.compute .point:last-child .number {
+    transform: translateX(-75%);
+  }
+  .plot.compute .point:last-child .number:after {
+    left: calc(75% - 4px);
+  }
+  .plot.compute .point:first-of-type .number {
+    transform: translateX(-22%);
+  }
+  .plot.compute .point:first-of-type .number:after {
+    left: calc(22% - 4px);
+  }
+  .point:first-of-type,
+  .point:last-of-type,
+  .point {
+    width: 14.28%;
+  }
+  .chart-bar {
+    padding: 15px 14px 0;
+  }
+  .view-tools > span {
+    display: none;
+  }
+  .stage {
+    height: 330px;
+  }
+  .touch {
+    display: flex;
+  }
+  .hint {
+    display: none;
+  }
+  .stats {
+    gap: 23px 8px;
+  }
+  .stats > button {
+    padding-left: 15px;
+  }
+  .detail-head {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .op-icon {
+    width: 41px;
+    height: 41px;
+  }
+  .op {
+    gap: 10px;
+  }
+  .op h2 {
+    font-size: 20px;
+  }
+  .op .sub {
+    font-size: 11px;
+  }
+  .links {
+    gap: 14px;
+  }
+  .expanded .intro h1,
+  .expanded .intro .sub {
+    display: none;
+  }
+  .expanded .intro {
+    gap: 0;
+  }
+}
+@media (max-width: 570px) {
+  :root {
+    --pad: 17px;
+  }
+  .replay,
+  .page {
+    padding-top: 26px;
+    padding-bottom: 30px;
+  }
+  h1 {
+    font-size: 28px;
+  }
+  .sub {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .sub code {
+    font-size: 11px;
+  }
+  .switcher svg {
+    display: none;
+  }
+  .switcher button {
+    padding: 6px 8px;
+    letter-spacing: -0.024em;
+  }
+  .view-tools {
+    gap: 0;
+  }
+  .view-tools .icon {
+    width: 29px;
+  }
+  .view-tools .icon svg {
+    width: 16px;
+  }
+  .chart-bar {
+    padding: 13px 11px 0;
+  }
+  .gridline span {
+    right: calc(100% + 4px);
+  }
+  .number {
+    font-size: 11px;
+    padding-inline: 1px;
+  }
+  .plot {
+    height: clamp(175px, 23vh, 215px);
+  }
+  .plot.compute {
+    margin-left: 16%;
+  }
+  .point .mark {
+    width: 9px;
+    height: 9px;
+    border-width: 2px;
+  }
+  .point[aria-current] .mark,
+  .point.highlight .mark {
+    height: 12px;
+    width: 12px;
+    box-shadow:
+      0 0 0 1px var(--accent),
+      0 0 0 5px #ef433526;
+  }
+  .chart {
+    border-radius: 14px;
+  }
+  .inspector {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .detail-head {
+    display: contents;
+  }
+  .op {
+    order: 1;
+  }
+  .stats {
+    order: 2;
+    padding-block: 17px;
+    margin-block: 17px;
+    border-bottom: 1px solid var(--line);
+    grid-template-columns: 1fr 0.95fr 1.05fr;
+    gap: 16px 7px;
+  }
+  .stats > button {
+    padding: 0;
+    border: 0;
+    font-size: 11px;
+  }
+  .stats b {
+    font-size: 16px;
+    gap: 5px;
+    margin-top: 1px;
+  }
+  .stats b svg {
+    width: 13px;
+  }
+  .stats small {
+    margin-top: 3px;
+  }
+  .verification b {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .verification b svg:first-child {
+    width: 15px;
+    height: 15px;
+  }
+  .verification b svg:last-child {
+    display: none;
+  }
+  .links {
+    order: 3;
+    justify-content: space-between;
+  }
+  .results small {
+    display: none;
+  }
+  .palette .results button {
+    font-size: 13px;
+    padding: 10px;
+  }
+  .palette form input {
+    font-size: 13px;
+  }
+}
+@media (max-width: 380px) {
+  :root {
+    --pad: 12px;
+  }
+  .sub {
+    gap: 4px;
+    font-size: 11px;
+  }
+  .controls {
+    gap: 8px;
+  }
+  nav a {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .chart-bar {
+    padding-inline: 8px;
+  }
+  .switcher button {
+    font-size: 11px;
+    padding-inline: 6px;
+  }
+  .view-tools .icon {
+    width: 26px;
+  }
+  .stats > button {
+    font-size: 10px;
+  }
+  .stats b {
+    font-size: 14px;
+  }
+  .verification b {
+    font-size: 12px;
+  }
+  .inspector .op .sub {
+    font-size: 10px;
+  }
+  .results code {
+    font-size: 10px;
+  }
+  .palette form input::placeholder {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 440px) {
+  .palette .results button {
+    gap: 7px;
+  }
+  .palette .results code {
+    font-size: 10px;
+  }
+  .palette form {
+    gap: 6px;
+    padding: 10px 12px;
+  }
+  .palette form input {
+    font-size: 12px;
+  }
+  .chart .plot.compute .point:nth-last-child(2) .number {
+    transform: translateX(-61%);
+  }
+}

@@ -1,0 +1,103 @@
+.page .item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px;
+  text-align: left;
+  padding: 13px 15px;
+  border-radius: 8px;
+  width: 100%;
+  font-size: 14px;
+}
+.page .item:hover {
+  background: var(--soft);
+}
+.page .item[aria-current='true'] {
+  background: #311e1e;
+  color: var(--text);
+}
+.item small:last-child,
+.page article > .bar > code,
+.counts,
+.muted,
+.page h3 small {
+  color: var(--dim);
+  font-size: 12px;
+  font-weight: 420;
+}
+.item small:last-child {
+  grid-column: 1/-1;
+}
+.item small:not(:last-child),
+.page article h2 span {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.page .metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 18px 10px;
+  padding: 24px 0;
+}
+.metrics .row,
+.sandbox .metrics div {
+  display: block;
+  color: var(--dim);
+  font-size: 13px;
+}
+.metrics .row dd,
+.metrics b {
+  margin-top: 6px;
+  font-size: 18px;
+  font-weight: 550;
+  display: block;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.metrics b {
+  font-size: clamp(22px, 2vw, 30px);
+  color: var(--text);
+}
+.page dl:not(.metrics) .row,
+.entry {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 8px 0;
+  gap: 16px;
+  font-size: 13px;
+}
+.row dt {
+  color: var(--dim);
+}
+.row dd,
+.entry code {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+dl:not(.metrics) .row dd {
+  font:
+    13px/1.6 'Liberation Mono',
+    monospace;
+  text-align: right;
+}
+.program {
+  display: block;
+  color: var(--text);
+}
+.counts,
+.page details dl {
+  margin-top: 12px;
+}
+.page footer {
+  margin-top: 44px;
+}
+.spin {
+  animation: spin 1.2s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

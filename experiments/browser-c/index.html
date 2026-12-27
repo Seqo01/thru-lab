@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Browser C · Thru Lab</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./main.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <b
+          ><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M0 8l14-7 14 7-14 7zM0 14l4-2 10 5 10-5 4 2-14 7zM0 20l4-2 10 5 10-5 4 2-14 7z"
+            /></svg
+          >Thru Lab</b
+        ><span> / </span> Experiments <small>4D.1 · LOCAL ONLY</small>
+      </div>
+    </header>
+    <main>
+      <div class="eyebrow">Browser C prototype</div>
+      <h1>Change how Add works<span>.</span></h1>
+      <p>Compile Trace in your browser. Compare your change with the original on the same input.</p>
+      <section class="grid">
+        <div>
+          <div class="line">
+            <h2>Edit the calculation</h2>
+            <button id="restore">Restore original</button>
+          </div>
+          <div class="editor">
+            <div class="file"><span>C</span> engine.c <small>trace_apply</small></div>
+            <div class="fixed">
+              <em>case</em> TRACE_ADD:<br />
+              &nbsp;&nbsp;<em>if</em> (n &gt; UINT64_MAX - s-&gt;value)<br />
+              &nbsp;&nbsp;&nbsp;&nbsp;<em>return</em> TRACE_OVERFLOW;
+            </div>
+            <textarea
+              id="body"
+              aria-label="Editable Add statements"
+              maxlength="1024"
+              spellcheck="false"
+              autocapitalize="off"
+              rows="4"
+              wrap="soft"
+            ></textarea>
+            <div class="fixed">&nbsp;&nbsp;<em>break</em>;</div>
+          </div>
+          <div class="examples">
+            <span>Try</span><button id="double">Double input</button
+            ><button id="invalid">Syntax error</button><button id="loop">Loop timeout</button>
+          </div>
+          <p class="note">
+            Edit C statements inside the Add branch. Headers, braces and comments are disabled. The
+            compiler loads on your first run.
+          </p>
+          <button id="run" class="primary">
+            <svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true">
+              <path fill="currentColor" d="M2 1l11 6.5L2 14z" /></svg
+            >Compile &amp; run
+          </button>
+        </div>
+        <div>
+          <div class="line">
+            <h2>Compare results</h2>
+            <small>Replay 06</small>
+          </div>
+          <div class="input">
+            Starting value <strong>9</strong> <i></i> Operand <strong>3</strong> <i></i> Counter
+            <strong>4</strong>
+          </div>
+          <div class="results" aria-live="polite">
+            <div><span>Original C</span><b id="base">—</b><small id="baseCount">Awaiting run</small></div>
+            <div>
+              <span>Edited C</span><b id="changed">—</b><small id="changedCount">Awaiting run</small>
+            </div>
+          </div>
+          <div id="status" role="status">Ready to compile</div>
+          <pre hidden id="errors" role="alert"></pre>
+          <div id="evidence" hidden>
+            <details>
+              <summary id="checks"></summary>
+              <p class="note">
+                Original state bytes and reconstructed events compared with saved Betanet records.
+              </p>
+              <div id="rows"></div>
+            </details>
+            <div class="stat"><span>Edited compile · WCC</span><strong id="duration">—</strong></div>
+            <div class="stat">
+              <span>Execution worker · round trip</span><strong id="roundtrip">—</strong>
+            </div>
+          </div>
+          <p class="note">
+            Local WASM execution. Only the original is checked against recorded data. No ThruVM emulation
+            or network writes.
+          </p>
+        </div>
+      </section>
+      <footer>Isolated experiment · WCC 9e66d65 <a href="./vendor/LICENSE">MIT license ↗</a></footer>
+    </main>
+  </body>
+</html>

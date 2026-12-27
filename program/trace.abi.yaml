@@ -1,0 +1,212 @@
+abi:
+  package: trace.program.engine
+  abi-version: 1
+  package-version: "1.0.0"
+  description: "Thru Trace direct state transitions"
+  imports: []
+  options:
+    program-metadata:
+      root-types:
+        instruction-root: TraceInstruction
+        account-root: TraceAccount
+        events: TraceEvent
+        errors: TraceError
+
+types:
+  - name: TraceInstruction
+    kind:
+      struct:
+        packed: true
+        fields:
+          - name: operation
+            field-type: { primitive: u8 }
+          - name: payload
+            field-type:
+              enum:
+                packed: true
+                tag-ref: { field-ref: { path: [operation] } }
+                variants:
+                  - name: initialize
+                    tag-value: 1
+                    variant-type: { type-ref: { name: InitializeArgs } }
+                  - name: add
+                    tag-value: 2
+                    variant-type: { type-ref: { name: ArithmeticArgs } }
+                  - name: subtract
+                    tag-value: 3
+                    variant-type: { type-ref: { name: ArithmeticArgs } }
+                  - name: multiply
+                    tag-value: 4
+                    variant-type: { type-ref: { name: ArithmeticArgs } }
+                  - name: reset
+                    tag-value: 5
+                    variant-type: { type-ref: { name: ResetArgs } }
+
+  - name: InitializeArgs
+    kind:
+      struct:
+        packed: true
+        fields:
+          - name: account_index
+            field-type: { primitive: u16 }
+          - name: initial
+            field-type: { primitive: u64 }
+          - name: proof_size
+            field-type: { primitive: u32 }
+          - name: proof
+            field-type:
+              array:
+                size: { field-ref: { path: [proof_size] } }
+                element-type: { primitive: u8 }
+
+  - name: ArithmeticArgs
+    kind:
+      struct:
+        packed: true
+        fields:
+          - name: account_index
+            field-type: { primitive: u16 }
+          - name: operand
+            field-type: { primitive: u64 }
+
+  - name: ResetArgs
+    kind:
+      struct:
+        packed: true
+        fields:
+          - name: account_index
+            field-type: { primitive: u16 }
+
+  - name: EngineState
+    kind:
+      struct:
+        packed: true
+        fields:
+          - name: schema_version
+            field-type: { primitive: u8 }
+          - name: initial
+            field-type: { primitive: u64 }
+          - name: current
+            field-type: { primitive: u64 }
+          - name: operation_count
+            field-type: { primitive: u64 }
+
+  - name: TraceAccount
+    kind:
+      struct:
+        packed: true
+        fields:
+          - name: account_type
+            field-type: { primitive: u8 }
+          - name: payload
+            field-type:
+              enum:
+                packed: true
+                tag-ref: { field-ref: { path: [account_type] } }
+                variants:
+                  - name: state_v1
+                    tag-value: 1
+                    variant-type: { type-ref: { name: StateAccountV1 } }
+
+  - name: StateAccountV1
+    kind:
+      struct:
+        packed: true
+        fields:
+          - name: authority
+            field-type:
+              array:
+                size: { literal: { u64: 32 } }
+                element-type: { primitive: u8 }
+          - name: state
+            field-type: { type-ref: { name: EngineState } }
+
+  - name: TraceEvent
+    kind:
+      struct:
+        packed: true
+        fields:
+          - name: event_type
+            field-type: { primitive: u8 }
+          - name: account_index
+            field-type: { primitive: u16 }
+          - name: operation
+            field-type: { primitive: u8 }
+          - name: operand
+            field-type: { primitive: u64 }
+          - name: post_state
+            field-type: { type-ref: { name: EngineState } }
+
+  - name: TraceError
+    kind:
+      struct:
+        packed: true
+        fields:
+          - name: code
+            field-type: { primitive: u64 }
+          - name: reason
+            field-type:
+              enum:
+                packed: true
+                tag-ref: { field-ref: { path: [code] } }
+                variants:
+                  - name: invalid_operation
+                    tag-value: 1
+                    variant-type: { struct: { packed: true, fields: [] } }
+                  - name: uninitialized
+                    tag-value: 2
+                    variant-type: { struct: { packed: true, fields: [] } }
+                  - name: overflow
+                    tag-value: 3
+                    variant-type: { struct: { packed: true, fields: [] } }
+                  - name: underflow
+                    tag-value: 4
+                    variant-type: { struct: { packed: true, fields: [] } }
+                  - name: already_initialized
+                    tag-value: 5
+                    variant-type: { struct: { packed: true, fields: [] } }
+                  - name: invalid_state
+                    tag-value: 6
+                    variant-type: { struct: { packed: true, fields: [] } }
+                  - name: invalid_argument
+                    tag-value: 7
+                    variant-type: { struct: { packed: true, fields: [] } }
+                  - name: invalid_length
+                    tag-value: 8
+                    variant-type: { struct: { packed: true, fields: [] } }
+                  - name: counter_exhausted
+                    tag-value: 9
+                    variant-type: { struct: { packed: true, fields: [] } }
+                  - name: invalid_index
+                    tag-value: 10
+                    variant-type: { struct: { packed: true, fields: [] } }
+                  - name: not_writable
+                    tag-value: 11
+                    variant-type: { struct: { packed: true, fields: [] } }
+                  - name: wrong_owner
+                    tag-value: 12
+                    variant-type: { struct: { packed: true, fields: [] } }
+                  - name: unauthorized
+                    tag-value: 13
+                    variant-type: { struct: { packed: true, fields: [] } }
+                  - name: invalid_proof
+                    tag-value: 14
+                    variant-type: { struct: { packed: true, fields: [] } }
+                  - name: create_failed
+                    tag-value: 15
+                    variant-type: { struct: { packed: true, fields: [] } }
+                  - name: write_failed
+                    tag-value: 16
+                    variant-type: { struct: { packed: true, fields: [] } }
+                  - name: resize_failed
+                    tag-value: 17
+                    variant-type: { struct: { packed: true, fields: [] } }
+                  - name: event_failed
+                    tag-value: 18
+                    variant-type: { struct: { packed: true, fields: [] } }
+                  - name: unsupported_call
+                    tag-value: 19
+                    variant-type: { struct: { packed: true, fields: [] } }
+                  - name: account_unavailable
+                    tag-value: 20
+                    variant-type: { struct: { packed: true, fields: [] } }

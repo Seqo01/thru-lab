@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.wasm binary
+*.png binary
+*.woff2 binary
+# The on-chain ABI digest covers the original line endings.
+program/trace.abi.yaml -text whitespace=cr-at-eol
