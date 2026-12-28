@@ -19,4 +19,4 @@ Describe the affected revision, browser, steps with synthetic input, expected be
 
 The historical `program/betanet` scripts include deployment and transaction tools. They are excluded from the web bundle. Do not run them for local development, previews or CI. The offline test files exercise test doubles. Local build outputs, environment files, credentials, wallet data and backups must stay outside commits and site uploads.
 
-Before public release enable GitHub private vulnerability reporting when available and review branch protection, dependency alerts and secret scanning. If sensitive information is suspected, stop distribution and contact the owner privately.
+Follow the [repository security checklist](docs/release.md#repository-security) before and after any visibility change. Enable private vulnerability reporting once the repository is public. If sensitive information is suspected, stop distribution and contact the owner privately.

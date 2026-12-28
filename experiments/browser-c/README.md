@@ -12,7 +12,7 @@ Click **Compile & run**. The page fetches the compiler on demand. Each click com
 
 [Firefox results and raw samples](evidence/firefox/report.json) · [Comparison](evidence/firefox/compare.png) · [Records](evidence/firefox/records.png) · [Diagnostic](evidence/firefox/diagnostic.png) · [Timeout](evidence/firefox/timeout.png) · [Mobile layout](evidence/firefox/mobile.png)
 
-Ubuntu x86-64, Ryzen 7 9700X, Firefox 142.0.1 in Playwright 1.56.1 under Xvfb. One initial load and nine reloads in one context. Only the compiler asset had a one-hour browser cache. A local Brotli response excludes internet latency. Individual times vary. The median column uses the nine warm samples.
+Benchmarks ran on Ubuntu x86-64 with Firefox 142.0.1 in Playwright 1.56.1 under Xvfb. One initial load and nine reloads in one context. Only the compiler asset had a one-hour browser cache. A local Brotli response excludes internet latency. Individual times vary. The median column uses the nine warm samples.
 
 | Measurement | First | Median after reload |
 | --- | ---: | ---: |

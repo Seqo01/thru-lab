@@ -28,7 +28,7 @@ On 23 December 2026 UTC, checks on Betanet chain 2 confirmed the program and ABI
 - Sole test fee payer `trace-a` → `tawdcKEDG0u3Pkp3aZ1ycvpyLRe4uR5vU9qQVh2FXpiBud`
 - Permanent state account → `tabNHj3TQvoy78DuLrhKwW7b0ImQEmudO-bUECRQgB8gH7`
 
-The installed tools were Node 24.24.0, Thru CLI 0.5.7+e06bf265, SDK and programs 0.5.7. The tests require the locked project dependencies and [Ubuntu build outputs](ubuntu-handoff.md). For the official RPC only, the [network module](../program/betanet/network.mjs) passes the `THRU_API_KEY` environment variable to the SDK when available. It was unset during this session. Keep the key out of console output, command arguments, the browser and files. See [Thru API access and rate limits](https://thru.org/docs/api-ref/rate-limits/).
+The installed tools were Node 24.24.0, Thru CLI 0.5.7+e06bf265, SDK and programs 0.5.7. The tests require the locked project dependencies and [Ubuntu build outputs](ubuntu-handoff.md). For the official RPC only, the [network module](../program/betanet/network.mjs) passes the `THRU_API_KEY` environment variable to the SDK when available. Keep the key out of console output, command arguments, the browser and files. See [Thru API access and rate limits](https://thru.org/docs/api-ref/rate-limits/).
 
 ## Offline tests and read-only checks
 

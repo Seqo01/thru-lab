@@ -55,7 +55,7 @@ Decoding used the [official proof format](https://thru.org/docs/spec/accounts/ac
 
 ## Reproducing the investigation and requesting an authenticated trace
 
-Run these two read-only scripts from the Ubuntu project root. The first checks historical RPC data and the ABI. The second uses [DebugReExecute](https://thru.org/docs/api-ref/grpc/services/debug-service/) to replay one finalized transaction by signature, independently of the CLI timeout. The anonymous request hit the rate limit. The CLI attempt in the user’s SSH session timed out.
+Run these two read-only scripts from the Ubuntu project root. The first checks historical RPC data and the ABI. The second uses [DebugReExecute](https://thru.org/docs/api-ref/grpc/services/debug-service/) to replay one finalized transaction by signature, independently of the CLI timeout. The anonymous request hit the rate limit and the CLI request timed out.
 
 ```bash
 # Run from the repository root

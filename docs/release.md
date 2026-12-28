@@ -16,6 +16,13 @@ The app is a static Vite build. No blockchain action is part of this process. Ke
 3. After the tests and build pass, push the reviewed commit to `main` without rewriting history. Compare the full remote commit SHA with the one tested locally.
 4. Create the release from that exact SHA using a new tag matching the package version. Verify the tag target and published notes. Keep the repository private until the owner separately approves a visibility change.
 
+### Repository security
+
+- Keep Dependabot alerts and security updates enabled. Review dependency changes and run the tests before merging.
+- Before pushing, scan staged changes with `gitleaks git --staged --redact=100 .`. Before a visibility change, scan the full history in a complete clone with `gitleaks git --log-opts="--all" --redact=100 .`. Review historical screenshots and metadata separately. Removing a detail from the latest commit leaves earlier revisions accessible.
+- Once the repository is public, [protect main](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) against deletion and force pushes. Apply the rule to administrators too. Require only checks that already run on pull requests.
+- Confirm [secret scanning alerts](https://docs.github.com/en/code-security/how-tos/secure-your-secrets/detect-secret-leaks/enable-secret-scanning) and [push protection](https://docs.github.com/en/code-security/how-tos/secure-your-secrets/prevent-future-leaks/enable-push-protection) are active. Enable private vulnerability reporting and verify the reporting link in the Security tab.
+
 ## Vercel
 
 The [Hobby plan](https://vercel.com/docs/plans/hobby) is intended for personal, non-commercial use within its limits. Confirm eligibility before importing. Use an individual account and a personal repository. A private GitHub repository does not guarantee a private website. **Deploy creates a hosted site.** Wait for explicit hosting approval.

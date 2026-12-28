@@ -1,7 +1,6 @@
 {
   "browser": "firefox",
   "version": "142.0.1",
-  "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
   "node": "v24.24.0",
   "sizes": {
     "vendor/cc.wasm": {

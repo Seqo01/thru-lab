@@ -1,7 +1,6 @@
 // Run against the static loopback server. Playwright is test-only.
 import assert from 'node:assert/strict'
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs'
-import { cpus } from 'node:os'
 import { brotliCompressSync } from 'node:zlib'
 const { firefox, chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright-core')
 const name = process.argv[2] || 'firefox'
@@ -160,7 +159,6 @@ try {
   const report = {
     browser: name,
     version: browser.version(),
-    cpu: cpus()[0].model,
     node: process.version,
     sizes,
     cold,

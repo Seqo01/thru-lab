@@ -1,14 +1,14 @@
 # C development environment
 
-## Ubuntu 24.04 · Phase 2A · 23 December 2026
+## Ubuntu 24.04 build environment
 
-See the [Ubuntu results and reproduction steps](ubuntu-handoff.md) for this checkout. The 22 December entry below covers the previous Windows environment.
+See the [Ubuntu validation results](ubuntu-handoff.md) for the Phase 2A build. The [portable checks](#repeat-the-portable-checks) also run on Windows.
 
 ### Ubuntu setup
 
-The build environment ran Ubuntu 24.04.5 LTS on x86-64 with glibc 2.39 and ext4. The [Thru DevKit](https://thru.org/docs/program-development/setting-up-thru-devkit/) requires x86-64 and glibc 2.38 or later for the Linux C toolchain. GMP, MPFR, MPC and zlib were already installed. The project uses Node.js 24 or later.
+The reference build used Ubuntu 24.04.5 LTS on x86-64 with glibc 2.39. The [Thru DevKit](https://thru.org/docs/program-development/setting-up-thru-devkit/) requires x86-64 and glibc 2.38 or later for the Linux C toolchain. Install GMP, MPFR, MPC and zlib before building. The project uses Node.js 24 or later.
 
-Because `sudo` required a password on this machine, the setup used APT to download packages from the Ubuntu archive and `dpkg-deb -x` to extract them into `.qa/ubuntu/host` within the project. System packages and shell profiles remained unchanged. The build used GNU Make 4.3, GCC 13.3.0, Git 2.43.0, Clang and LLD 18.1.3. The local GCC installation also included the `cpp-13-x86-64-linux-gnu` package’s `cc1` executable.
+For a project-local setup, download the Ubuntu packages with APT and extract them into `.qa/ubuntu/host` using `dpkg-deb -x`. The build used GNU Make 4.3, GCC 13.3.0, Git 2.43.0, Clang and LLD 18.1.3. The local GCC installation also included the `cpp-13-x86-64-linux-gnu` package’s `cc1` executable.
 
 The Linux x64 archive for [Node.js 24.24.0](https://nodejs.org/dist/v24.24.0/) matched its published SHA-256 digest. npm 11.21.3 used the project lockfile. The CLI and SDK versions matched the project’s `@thru/sdk` version 0.5.7. The table lists the SHA-256 digests used to verify the [Thru v0.5.7 release archives](https://api.github.com/repos/Unto-Labs/thru/releases/tags/v0.5.7).
 
@@ -18,14 +18,7 @@ The Linux x64 archive for [Node.js 24.24.0](https://nodejs.org/dist/v24.24.0/) m
 | `thru-program-sdk-c-v0.5.7.tar.gz` | `8f1da0ac3298bd7f838586576f7ea1670c0d48e68f52f30d004a9c45b45d05c3` |
 | `thru-toolchain-Linux-x86_64-v0.5.7.tar.gz` | `7470160d3714dce1e0e7836d02aabaab24666845b8eb2400d4a0455d5595833a` |
 
-Extract the CLI into `.qa/ubuntu/bin`. Strip the top-level directory from each of the SDK and toolchain archives and extract them into `.qa/ubuntu/sdk/c` and `.qa/ubuntu/sdk/toolchain` respectively. Run the local equivalent of the [CLI’s SDK build](https://github.com/Unto-Labs/thru/blob/v0.5.7/rpc/cli/crates/thru-core/src/commands/dev/sdk.rs) from the repository root.
-
-```bash
-source .qa/ubuntu/env.sh
-make -C .qa/ubuntu/sdk/c BASEDIR="$PWD/.qa/ubuntu/sdk/c/" BUILDDIR=thru-sdk all lib include
-```
-
-Git ignores `.qa/`. To reproduce the local `env.sh` settings, run these commands from the repository root.
+Extract the CLI into `.qa/ubuntu/bin`. Strip the top-level directory from each of the SDK and toolchain archives and extract them into `.qa/ubuntu/sdk/c` and `.qa/ubuntu/sdk/toolchain` respectively. Git ignores `.qa/`. Save the following exports in `.qa/ubuntu/env.sh` and source it from the repository root.
 
 ```bash
 root="$PWD/.qa/ubuntu"
@@ -37,29 +30,27 @@ export RISCV_SYSROOT="$RISCV_TOOLCHAIN_ROOT/picolibc/thruvm"
 export WASI_FLAGS="--sysroot=$root/host/usr"
 ```
 
+Build the SDK using the same targets as the [CLI](https://github.com/Unto-Labs/thru/blob/v0.5.7/rpc/cli/crates/thru-core/src/commands/dev/sdk.rs).
+
+```bash
+source .qa/ubuntu/env.sh
+make -C .qa/ubuntu/sdk/c BASEDIR="$PWD/.qa/ubuntu/sdk/c/" BUILDDIR=thru-sdk all lib include
+```
+
 Ubuntu Clang 18 emits a call to `__multi3` for checked 64-bit multiplication. [host.mk](../program/host.mk) links only the required compiler routines into the standalone WASM target. The Ubuntu `libclang-rt-18-dev-wasm32` package places the archive in the WASI directory. The test verifies that the standalone module imports no functions. The separate `wasi` target builds the C tests with `wasi-libc` and runs them using Node’s experimental WASI support.
 
-## Previous development environment
+## Portable Windows checks
 
-**Phase 2A · 22 December 2026** · Windows x64, OS build 26300. [State engine and ABI](state-engine.md)
-
-## What ran here
+The Phase 2A checks on 22 December 2026 covered the [state engine and ABI](state-engine.md) with the verified Thru 0.5.7 SDK headers and Zig 0.14.1 (Clang 19.1.7). MSVC compiled and linked the C17 tests, but native execution and CLI ABI analysis were unverified on Windows. The official v0.5.7 toolchain archives target Linux x86-64 and macOS arm64.
 
 | Component | Evidence and status |
 | --- | --- |
-| Host | AMD Ryzen 7 9700X. Windows reports firmware virtualization enabled, a hypervisor present and the CIM SLAT field false. The field alone does not establish whether WSL2 will start. |
-| WSL | `wsl.exe` exists. Both `wsl --status` and `wsl -l -v` reported WSL is not installed. No distribution or Windows feature was installed. |
-| Visual Studio | Build Tools 2022, developer prompt 17.14.47, x64 MSVC tools 14.44.35207. Discovered via vswhere. Native C17 compilation and linking succeeded with /W4 /WX. Windows Device Guard blocked the resulting test_engine.exe. No native test pass is claimed. |
-| Thru CLI | No global installation found. npm installed `thru@0.5.7` and `thru-win32-x64@0.5.7` under `.qa/phase2`. Windows Application Control blocked the executable, including --version. CLI ABI analysis remains pending. |
-| C SDK | Official v0.5.7 ZIP verified against the release SHA-256 and extracted under `.qa/phase2/sdk`. The headers were used successfully. This source release is separate from a complete CLI-installed build environment. |
-| GNU Make and official RISC-V tools | No make, cross-GCC or Thru sysroot found on PATH or under the default SDK location. No Docker or Podman command detected. The official release has Linux x86-64 and macOS arm64 toolchain archives. No Windows toolchain archive was listed. |
-| Portable Clang | Verified project-local Zig 0.14.1, Clang 19.1.7 with wasm32 and riscv64 targets. No machine PATH changes. |
 | RV64 | Successfully compiled engine.c, protocol.c and program.c to separate little-endian ELF64 RISC-V objects with the official SDK headers. This used Zig's riscv64-linux-musl header environment, LP64, freestanding compilation and RV64IMC plus Zba/Zbb/Zbc/Zbs/Zknh. No official picolibc link, Thru .bin or VM execution. |
 | WASM | Built import-free trace.wasm and exercised 220 calls against a BigInt model. Compiled the C test suite separately for WASI. All 142 checks passed on Node 26.13.0. Node reports its WASI API as experimental. |
 | ABI | Three offline tests passed with the existing `@thru/sdk/abi` 0.5.7 reflector, covering five instruction variants, account/event layouts and all 20 errors. This does not exercise the Thru runtime. |
-| Web regression | All eight existing tests, TypeScript and Vite production build passed. The existing large inspector chunk warning remains. No frontend code changed. |
+| Web regression | All eight existing tests, TypeScript and Vite production build passed. |
 
-No wallet, authentication, credentials, transaction submission or program deployment was involved. The local tools are ignored by Git. Build artifacts live in `program/build/`.
+These offline checks require no wallet or credentials. Git ignores the local tools and the `program/build/` artifacts.
 
 ## Repeat the portable checks
 
@@ -98,7 +89,7 @@ The last line requires a host policy that permits the executable. If the device 
 
 ### Choose a host
 
-The simplest documented Linux target is an x86-64 Ubuntu 24.04 machine or VM with glibc 2.38 or newer, internet access, curl and sudo. A Linux ARM CLI package alone does not provide the x86-64 C toolchain. The release also provides a Darwin arm64 toolchain. WSL2 with an x86-64 Ubuntu 24.04 distribution is a candidate on this PC. It has not been verified here.
+The simplest documented Linux target is an x86-64 Ubuntu 24.04 machine or VM with glibc 2.38 or newer, internet access, curl and sudo. A Linux ARM CLI package alone does not provide the x86-64 C toolchain. The release also provides a Darwin arm64 toolchain. WSL2 with x86-64 Ubuntu 24.04 remains unverified for this build.
 
 ### Windows steps requiring an administrator
 
