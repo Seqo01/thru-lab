@@ -1,0 +1,53 @@
+.lab-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: min(calc(100% - var(--pad, var(--gutter)) * 2), 1140px);
+  margin: auto auto 0;
+  padding-block: 30px;
+  border-top: 1px solid var(--line, #292b30);
+  color: var(--low, #979aa4);
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+}
+.lab-footer .credits {
+  display: grid;
+  gap: 4px;
+}
+.lab-footer a {
+  display: inline-flex;
+  color: inherit;
+  text-decoration: none;
+}
+.lab-footer .credits a {
+  color: #c4c6cb;
+}
+.lab-footer a:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.footer-links a {
+  min-height: 32px;
+  align-items: center;
+}
+@media (max-width: 810px) {
+  .lab-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: 24px;
+    gap: 14px;
+  }
+}
+@media (max-width: 490px) {
+  .footer-links {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 4px 28px;
+  }
+}

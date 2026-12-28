@@ -57,6 +57,17 @@ try {
   await open('/')
   await see('Start learning')
   await shot('home')
+  await see('Introductory lesson')
+  assert.deepEqual(
+    await page
+      .locator('.feature-links a')
+      .evaluateAll((links) => links.map((a) => a.getAttribute('href'))),
+    ['/learn', '/challenges', '/playground?mode=edit', '/live'],
+  )
+  await click('.feature-links a[href*="mode=edit"]')
+  await see('Calculation')
+  assert.equal(await page.locator('.comparison-output').count(), 0)
+  await open('/')
   await click('a[href="/learn"]')
   await see('0 of 6 lessons')
   await click('.course-link')
@@ -67,7 +78,35 @@ try {
   await open('/challenges')
   assert.equal(await page.locator('.q-link').count(), 12)
   const challenges = await page.locator('.q-link').evaluateAll((nodes) => nodes.map((a) => a.pathname))
-  await open('/learn')
+  // Seed only this isolated browser context. Solve the last remaining task in the UI.
+  const checkProgress = async (count) => {
+    await see(count === 12 ? '12/12 solved' : count + ' of 12 solved')
+    assert.equal(await page.locator('.q-link .good').count(), count)
+    assert.equal(await page.locator('.practice-complete').count(), Number(count === 12))
+  }
+  await checkProgress(0)
+  await page.evaluate(
+    (paths) => {
+      for (const path of paths) localStorage.setItem('lab.correct.' + path.split('/').pop(), 'done')
+    },
+    challenges.filter((path) => path !== '/challenges/count-updates'),
+  )
+  await page.reload()
+  await checkProgress(11)
+  await click('.q-link[href="/challenges/count-updates"]')
+  await click('.options button:nth-child(2)')
+  await click('.prediction .primary')
+  await click('.outcome a[href="/challenges"]')
+  await checkProgress(12)
+  await page.reload()
+  await checkProgress(12)
+  await see('All challenges completed')
+  assert.deepEqual(
+    await page.locator('.practice-complete a').evaluateAll((links) => links.map((a) => a.pathname)),
+    ['/playground', '/live', '/learn'],
+  )
+  await click('.practice-complete a[href="/learn"]')
+  await see('0 of 6 lessons')
   const courses = await page.locator('.course-link').evaluateAll((nodes) => nodes.map((a) => a.pathname))
   assert.equal(courses.length, 7)
   for (const href of [...courses, ...challenges]) {
@@ -123,6 +162,21 @@ try {
   await see('Run Simulation')
   await click('form .run')
   await see('Running simulation')
+  const footer = page.locator('.lab-footer')
+  assert.deepEqual(
+    await footer.locator('a').evaluateAll((links) => links.map((a) => a.getAttribute('href'))),
+    [
+      'https://x.com/serhatweb3',
+      'https://github.com/Seqo01/thru-lab',
+      '/replay',
+      '/THIRD_PARTY_NOTICES.txt',
+      'https://thru.org/docs/',
+    ],
+  )
+  assert.equal(await footer.locator('a[target="_blank"][rel~="noopener"][rel~="noreferrer"]').count(), 3)
+  await footer.locator('a[href="/replay"]').click()
+  await see('Transaction replay')
+  console.log('Intro, compiler link, shared footer and challenge progress at 0, 11 and 12 passed')
   console.log(
     'Navigation, 6 lessons, bonus, 12 challenge routes, WASM, replay, editor, diagnostics, timeout, reset and token simulation passed',
   )
@@ -131,6 +185,7 @@ try {
     for (const path of ['/', '/learn', '/challenges', '/replay', '/playground']) {
       await open(path)
       await width()
+      if (path === '/challenges') await checkProgress(12)
       if (w === 390 && path === '/') await shot('mobile')
     }
     await click('.play-modes button:last-child')

@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client'
 import { lazy, Suspense } from 'react'
 import '@fontsource-variable/inter/index.css'
+import Footer from './ui/Footer'
 
 const lab = location.pathname.replace(/\/$/, '') === '/lab'
 const Page = lab
@@ -14,5 +15,6 @@ const Page = lab
 createRoot(document.getElementById('root')!).render(
   <Suspense fallback={null}>
     <Page />
+    <Footer />
   </Suspense>,
 )

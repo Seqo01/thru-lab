@@ -73,7 +73,7 @@ svg {
   flex: none;
 }
 header,
-footer,
+:where(main) > footer,
 nav,
 .account,
 .entry,
@@ -448,7 +448,7 @@ canvas:active {
 }
 .camera button:hover,
 nav button:hover,
-footer button:enabled:hover {
+:where(main) > footer button:enabled:hover {
   color: white;
 }
 .tag,
@@ -508,7 +508,7 @@ footer button:enabled:hover {
   margin: 0;
   height: 23px;
 }
-footer {
+:where(main) > footer {
   margin: 0 var(--gutter) 30px;
   background: #101114;
   border: var(--border);
@@ -535,7 +535,7 @@ footer {
 .play svg {
   width: 17px;
 }
-footer .play:enabled:hover {
+:where(main) > footer .play:enabled:hover {
   background: #ddd;
   color: black;
 }
@@ -659,7 +659,7 @@ footer .play:enabled:hover {
   .amount {
     margin-top: 17px;
   }
-  footer {
+  :where(main) > footer {
     min-height: 78px;
     margin-bottom: 16px;
   }
@@ -671,7 +671,7 @@ footer .play:enabled:hover {
   }
 }
 @media (max-width: 1050px) {
-  footer,
+  :where(main) > footer,
   .transport {
     gap: 16px;
   }
@@ -825,7 +825,7 @@ footer .play:enabled:hover {
   .message {
     height: 27px;
   }
-  footer {
+  :where(main) > footer {
     order: 2;
     min-height: 76px;
     padding: 0 14px;
@@ -858,7 +858,7 @@ footer .play:enabled:hover {
   .timeline {
     margin: 0 10px 0 0;
   }
-  footer,
+  :where(main) > footer,
   .transport {
     gap: 12px;
   }
@@ -899,7 +899,7 @@ footer .play:enabled:hover {
   }
 }
 @media (max-width: 555px) {
-  footer {
+  :where(main) > footer {
     flex-wrap: wrap;
     padding: 10px 14px 6px;
     gap: 4px;

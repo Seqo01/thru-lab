@@ -51,23 +51,6 @@ kbd {
 .palette input {
   background: transparent;
 }
-.lab-footer {
-  display: flex;
-  align-items: center;
-  gap: 25px;
-  color: var(--low);
-  font-size: 13px;
-  padding-block: 30px;
-  border-top: 1px solid var(--line);
-  margin-top: auto;
-}
-.lab-footer span {
-  margin-right: auto;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.lab-footer i,
 .micro i {
   width: 3px;
   height: 3px;
@@ -206,6 +189,69 @@ kbd {
 .definition button {
   float: right;
   padding: 4px;
+}
+.feature-links {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  padding-block: 10px;
+}
+.feature-links a {
+  position: relative;
+  justify-content: center;
+  gap: 10px;
+  color: #c4c6cb;
+  font-weight: 480;
+  min-height: 46px;
+}
+.feature-links a + a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  height: 18px;
+  border-left: 1px solid var(--line);
+}
+.feature-links svg {
+  color: var(--low);
+}
+.feature-links a:is(:hover, :focus-visible) {
+  color: var(--text);
+}
+.feature-links a:is(:hover, :focus-visible) svg {
+  color: var(--accent);
+}
+@media (max-width: 840px) {
+  .feature-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .feature-links a:nth-child(odd)::before {
+    display: none;
+  }
+}
+@media (max-width: 500px) {
+  .feature-links {
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .feature-links a {
+    font-size: 13px;
+    gap: 7px;
+    justify-content: start;
+  }
+  .feature-links a:nth-child(even) {
+    padding-left: 16px;
+  }
+  .feature-links svg {
+    width: 15px;
+  }
+}
+@media (max-width: 355px) {
+  .feature-links a {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .feature-links a:nth-child(even) {
+    padding-left: 10px;
+  }
 }
 .pathway {
   border-top: 1px solid var(--line);
@@ -463,14 +509,6 @@ kbd {
     grid-column: 2;
     margin-left: 0;
     font-size: 12px;
-  }
-  .lab-footer {
-    flex-wrap: wrap;
-    gap: 16px;
-    padding: 24px 0;
-  }
-  .lab-footer span {
-    width: 100%;
   }
 }
 @media (max-width: 390px) {

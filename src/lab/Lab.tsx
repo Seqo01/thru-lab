@@ -39,16 +39,6 @@ export default function Lab() {
           <Workbench />
         )}
       </Suspense>
-      <footer className="lab-footer wrap">
-        <span>
-          Thru Lab <i /> Independent community project
-        </span>
-        <a href="/replay">Transaction replay</a>
-        <a href="/THIRD_PARTY_NOTICES.txt">Notices</a>
-        <a href="https://thru.org/docs/" target="_blank" rel="noreferrer">
-          Thru Docs ↗
-        </a>
-      </footer>
     </>
   )
 }

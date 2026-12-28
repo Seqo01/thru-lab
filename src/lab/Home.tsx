@@ -4,6 +4,10 @@ import {
   Check,
   ChevronRight,
   Clock3,
+  BookOpen,
+  CodeXml,
+  Activity,
+  Puzzle,
   Terminal,
   ChartNoAxesCombined,
   ArrowLeftRight,
@@ -53,14 +57,28 @@ export default function Home() {
         </div>
         <Stack />
       </section>
+      <div className="feature-links" role="navigation" aria-label="Explore Thru Lab">
+        <a href="/learn">
+          <BookOpen /> 6 Interactive Lessons
+        </a>
+        <a href="/challenges">
+          <Puzzle /> 12 Challenges
+        </a>
+        <a href="/playground?mode=edit">
+          <CodeXml /> Browser C Compiler
+        </a>
+        <a href="/live">
+          <Activity /> Live Betanet
+        </a>
+      </div>
       <section className="pathway" id="learning-path">
         <div className="bar">
           <h2>
-            <a href="/learn">
-              Learning path <ChevronRight />
+            <a href={course.parts[0].url}>
+              Introductory lesson <ChevronRight />
             </a>
           </h2>
-          <span className="completion" title="Progress on this device">
+          <span className="completion" title="Introductory lesson progress on this device">
             <span className="ticks">
               {done.map((v, i) => (
                 <i key={i} className={v ? 'done' : ''} />

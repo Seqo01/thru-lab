@@ -26,6 +26,7 @@ export default function Catalog({ practice }: { practice: boolean }) {
     }
   }, [])
   const solvedCount = challenges.filter(solved).length
+  const allSolved = practice && solvedCount === challenges.length
   const finished = lessons.filter((l) => stepsDone(l).every(Boolean)).length
   const overall = practice ? solvedCount : finished
   const total = practice ? challenges.length : lessons.length
@@ -44,14 +45,38 @@ export default function Catalog({ practice }: { practice: boolean }) {
               <i key={i} className={i < overall ? 'done' : ''} />
             ))}
           </span>
-          {overall} of {total} {practice ? 'solved' : 'lessons complete'}
+          {allSolved ? `${overall}/${total}` : `${overall} of ${total}`}{' '}
+          {practice ? 'solved' : 'lessons complete'}
         </span>
       </div>
-      <p>
-        {practice
-          ? 'Test your understanding. Each challenge counts once when you answer correctly.'
-          : 'Follow one C program across real Betanet transactions. Learn at your own pace.'}
-      </p>
+      {allSolved ? (
+        <section className="practice-complete" aria-labelledby="practice-title">
+          <h2 id="practice-title">
+            <Check className="good" /> All challenges completed
+          </h2>
+          <p>
+            You traced state changes, checked account permissions and proof freshness, compared resource
+            use, and read transaction results and events.
+          </p>
+          <div className="actions">
+            <a className="action primary" href="/playground">
+              Continue to Playground <ArrowRight />
+            </a>
+            <a className="action" href="/live">
+              Explore Live Betanet
+            </a>
+            <a className="review-link" href="/learn">
+              Review lessons
+            </a>
+          </div>
+        </section>
+      ) : (
+        <p>
+          {practice
+            ? 'Test your understanding. Each challenge counts once when you answer correctly.'
+            : 'Follow one C program across real Betanet transactions. Learn at your own pace.'}
+        </p>
+      )}
       {lessons.map((l, i) => {
         const done = stepsDone(l)
         const complete = done.every(Boolean)

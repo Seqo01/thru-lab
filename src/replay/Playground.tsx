@@ -21,7 +21,9 @@ export default function Playground({
   failed: boolean
   step: number
 }) {
-  const [editCode, showEditor] = useState(false)
+  const [editCode, showEditor] = useState(
+    () => new URLSearchParams(location.search).get('mode') === 'edit',
+  )
   const [state, set] = useState(() => prior(step))
   const [base, load] = useState(step)
   const [tag, op] = useState(rows[step].tag)
