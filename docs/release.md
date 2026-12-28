@@ -1,4 +1,4 @@
-# Release checklist for Thru Lab v1.0
+# Thru Lab release checklist
 
 The app is a static Vite build. No blockchain action is part of this process. Keep the working directory private. Only the reviewed Git tree should be sent to GitHub. Only the built `dist/` directory should become web content.
 
@@ -11,27 +11,10 @@ The app is a static Vite build. No blockchain action is part of this process. Ke
 
 ## GitHub
 
-The local repository already has a reviewed initial commit on `main`. When authorized, create an empty **private** personal repository called `thru-lab` on [GitHub](https://github.com/new). Leave the README, ignore file and license options unchecked.
-
-Review the commit in the local project root. Check the author, the private email alias, the full list of files and the absence of unintended changes.
-
-```bash
-git status --short --branch
-git log -1 --format=fuller
-git ls-tree -r --name-only HEAD
-git show --check HEAD
-git remote -v
-```
-
-If no remote is configured, use the following commands in Bash. Never put a token in the remote URL.
-
-```bash
-read -rp 'GitHub username: ' owner
-git remote add origin "https://github.com/$owner/thru-lab.git"
-git remote -v
-```
-
-Check the remote against the empty private repository. Only then upload with `git push -u origin main`. Review the files on GitHub. Keep visibility private until the owner separately approves public release. Configure vulnerability reporting and dependency alerts where available. See [GitHub's import guide](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github).
+1. Confirm that the remote is [Seqo01/thru-lab](https://github.com/Seqo01/thru-lab) and that the working tree is clean. Review the no-reply author identity, the change list and the diff from the last release.
+2. Check all Git refs and historical files for sensitive material. Confirm the MIT attribution and third-party notices. Compare the transaction links and values with [the saved records](../src/replay/records.json).
+3. After the tests and build pass, push the reviewed commit to `main` without rewriting history. Compare the full remote commit SHA with the one tested locally.
+4. Create the release from that exact SHA using a new tag matching the package version. Verify the tag target and published notes. Keep the repository private until the owner separately approves a visibility change.
 
 ## Vercel
 
