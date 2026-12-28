@@ -1,6 +1,6 @@
 # Thru Trace · Technical feasibility
 
-**23 Aralık 2026 · Faz 2A güncellemesi.** [Ubuntu doğrulamasında](ubuntu-handoff.md) Thru 0.5.7 C SDK ve resmî araç zinciriyle RISC-V ikilisi üretildi. Yerel C, RV64 motor, WASI, bağımsız WASM ve ABI testleri geçti. ThruVM yürütmesi doğrulanmadı. Aşağıdaki sınıflandırmalar ilk araştırma tarihine aittir.
+**23 December 2026 · Phase 2A update.** The [Ubuntu build](ubuntu-handoff.md) produced a RISC-V binary with the Thru 0.5.7 C SDK and official toolchain. Native C, RV64 engine, WASI, standalone WASM and ABI tests passed. ThruVM execution was still unverified. The classifications below reflect the original research date.
 
 **Phase 0 · 2026-12-22 UTC · Betanet.** Independent research for a read-only inspector. The first release can run entirely in a browser. Transaction inspection, historical account reads and full VM replay have different requirements.
 

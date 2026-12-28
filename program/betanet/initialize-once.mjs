@@ -61,21 +61,21 @@ export async function submitOnce(path, sign, send, { stopOnSendError = false } =
   if (existsSync(path)) {
     const saved = readFileSync(path, 'utf8').trim()
     assert.match(saved, /^ts[A-Za-z0-9_-]{88}$/)
-    console.log('Kayıtlı imza bulundu. Yalnızca doğrulama yapılacak.')
+    console.log('Found a saved signature. Proceeding with verification only.')
     return saved
   }
   const { wire, signature } = await sign()
   writeFileSync(path, signature + '\n', { flag: 'wx', mode: 0o600, flush: true })
-  console.log('İşlem imzası', signature)
+  console.log('Transaction signature', signature)
   let response
   try {
     response = await send({ rawTransaction: wire }, timeout)
   } catch (error) {
     if (stopOnSendError) throw error
-    console.error('Gönderim teyidi alınamadı. Yeniden gönderilmeden imza sorgulanacak.')
+    console.error('Submission was not acknowledged. Checking the signature without resubmitting.')
     return signature
   }
-  assert.equal(encodeSignature(response.signature.value), signature, 'RPC farklı bir imza döndürdü')
+  assert.equal(encodeSignature(response.signature.value), signature, 'The RPC returned a different signature')
   return signature
 }
 
@@ -88,7 +88,7 @@ export async function confirm(signature, read = verify, pause = delay, id = '1')
     } catch (e) {
       // Only public receipt/history reads can repeat. A failed execution,
       // wrong event or wrong state is terminal.
-      const pending = e.message === 'Kesinleşme bekleniyor' ||
+      const pending = e.message === 'Waiting for finalization' ||
         (id === '1' ? [4, 5, 8, 9, 14].includes(e.code) :
           e.code === 5 || (e.code === 9 && /durable cursor|history|finaliz/i.test(e.message)))
       if (!pending || Date.now() >= end) throw e
@@ -97,7 +97,7 @@ export async function confirm(signature, read = verify, pause = delay, id = '1')
 }
 
 if (import.meta.main) {
-  assert.ok(process.argv.length === 3 && process.argv[2] === '--send-once', 'Açık gönderim seçeneği gerekli')
+  assert.ok(process.argv.length === 3 && process.argv[2] === '--send-once', 'An explicit submission flag is required')
   try {
     await installed()
     mkdirSync(directory, { recursive: true })
@@ -105,13 +105,13 @@ if (import.meta.main) {
     console.log(explorer(signature))
     const row = await confirm(signature)
     saveVerified(row)
-    console.log('Initialize(9) kesinleşti. Değer 9, sayaç 0. Hesap ve olay WASM ile eşleşti.')
+    console.log('Initialize(9) finalized. Value 9, counter 0. The account and event matched the WASM output.')
   } catch (e) {
     // Never print a child process error with its CLI arguments or output.
-    console.error(existsSync(record) ? 'Başarı doğrulanamadı. Kayıtlı imzayı kontrol edin. Yeniden gönderim yapılmadı.'
-      : 'Gönderim yapılmadı. Hesap, kurulum, kanıt ve trace-a ayarlarını kontrol edin.')
+    console.error(existsSync(record) ? 'Could not confirm success. Check the saved signature. The transaction was not resubmitted.'
+      : 'No transaction was submitted. Check the account, deployment, proof and trace-a configuration.')
     if (e.code === 'ERR_ASSERTION' && !e.generatedMessage) console.error(e.message)
-    if (Number.isInteger(e.code)) console.error('RPC kodu', e.code)
+    if (Number.isInteger(e.code)) console.error('RPC code', e.code)
     process.exitCode = 1
   }
 }

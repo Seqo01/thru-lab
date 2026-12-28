@@ -46,7 +46,7 @@ export const timeout = { ...client.ctx.callOptions, timeoutMs: 15000 }
 
 export async function identity() {
   const info = await query.getChainInfo({}, timeout)
-  assert.equal(info.chainId, chainId, 'Beklenmeyen zincir kimliği')
+  assert.equal(info.chainId, chainId, 'Unexpected chain ID')
   return info.chainId
 }
 
@@ -67,7 +67,7 @@ export async function inspect(files) {
 export async function creationProof(address, targetSlot) {
   const { proof, slot } = await client.proofs.generate({ address, proofType: StateProofType.CREATING, targetSlot })
   const bytes = Buffer.from(proof)
-  assert.equal(checkProofShape(bytes), slot, 'RPC ve kanıt slotları farklı')
+  assert.equal(checkProofShape(bytes), slot, 'The RPC slot and proof slot differ')
   if (targetSlot !== undefined) assert.equal(slot, targetSlot)
   return { bytes, slot }
 }
@@ -84,7 +84,7 @@ export function checkProofShape(bytes) {
 // Conservative client limit, not a claim about the validator's acceptance window.
 export function freshProof(bytes, height) {
   const age = height - checkProofShape(bytes)
-  assert.ok(age >= 0n && age <= 32n, 'Kanıt eski veya ileride. Gönderimden önce yeniden alın.')
+  assert.ok(age >= 0n && age <= 32n, 'The proof is stale or from a future slot. Fetch a new proof before submitting.')
   return bytes
 }
 

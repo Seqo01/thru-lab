@@ -33,7 +33,7 @@ export async function installed() {
 }
 
 export function checkResult(result, event, error = 0) {
-  assert.equal(result.vmError, error ? -765 : 0, 'Beklenmeyen VM sonucu')
+  assert.equal(result.vmError, error ? -765 : 0, 'Unexpected VM result')
   // Direct C tsdk_revert halts with SIGFAULT (-4 as u64). The app code lives in userErrorCode.
   assert.equal(result.executionResult, error ? BigInt.asUintN(64, -4n) : 0n)
   assert.equal(result.userErrorCode, BigInt(error))
@@ -68,7 +68,7 @@ export async function receipt(signature) {
   assert.equal(parsed.fee, tx.header.fee)
   assert.equal(Buffer.from(tx.body).readBigUInt64LE(16), parsed.fee)
   assert.ok(Number.isInteger(tx.blockOffset))
-  assert.ok(tx.slot > 0n && tx.slot <= (await query.getHeight({}, timeout)).finalized, 'Kesinleşme bekleniyor')
+  assert.ok(tx.slot > 0n && tx.slot <= (await query.getHeight({}, timeout)).finalized, 'Waiting for finalization')
   const { consumedComputeUnits, consumedMemoryUnits, consumedStateUnits, vmError,
     executionResult, userErrorCode, eventsCount } = tx.executionResult
   const metrics = { signature, explorer: explorer(signature), slot: tx.slot, blockOffset: tx.blockOffset,
@@ -96,14 +96,14 @@ export async function snapshot(target, slot) {
 }
 
 function checkAccount(a, expectedBytes) {
-  if (!expectedBytes) return assert.equal(a, null, 'Beklenmeyen mevcut hesap')
-  assert.ok(a, 'Durum hesabı bulunamadı')
+  if (!expectedBytes) return assert.equal(a, null, 'Expected the account to be absent')
+  assert.ok(a, 'State account not found')
   assert.equal(fmt(a.meta.owner), program)
   assert.equal(a.meta.dataSize, 58)
   const f = a.meta.flags
   assert.ok(!f.isDeleted && !f.isEphemeral && !f.isProgram && !f.isCompressed)
   const bytes = Buffer.from(a.data.data)
-  assert.deepEqual(bytes, expectedBytes, 'Hesap ve WASM farklı')
+  assert.deepEqual(bytes, expectedBytes, 'Account data does not match the WASM output')
   return bytes
 }
 
@@ -165,7 +165,7 @@ export async function verify(id, signature, onReceipt) {
 
 export async function prepare(id, dataOnly) {
   const { target, error } = scenario(id)
-  assert.ok(!existsSync(file(id)), 'Bu adım zaten doğrulandı')
+  assert.ok(!existsSync(file(id)), 'This step has already been verified')
   const a = await optionalAccount(payer)
   assert.equal(a?.meta.owner.toThruFmt(), EOA_PROGRAM_ID)
   assert.ok(a.meta.balance > 0n && !a.meta.flags.isDeleted && !a.meta.flags.isCompressed)
@@ -175,7 +175,7 @@ export async function prepare(id, dataOnly) {
   checkAccount(pinned, before)
   if (before) {
     const prev = file(error ? '8' : String(Number(id) - 1))
-    assert.ok(existsSync(prev), 'Önceki ana adımın imzasını önce verify ile doğrulayın')
+    assert.ok(existsSync(prev), 'Run verify on the signature from the previous main step first')
     const row = JSON.parse(readFileSync(prev, 'utf8'))
     assert.equal(row.afterHex, before.toString('hex'))
     if (!error) assert.equal(row.slot, String(pinned.versionContext.slot))
@@ -185,7 +185,7 @@ export async function prepare(id, dataOnly) {
   if (before) {
     assert.equal(live?.meta.owner.toThruFmt(), program)
     assert.deepEqual(Buffer.from(live.data.data), before)
-    assert.equal(live.versionContext.slot, pinned.versionContext.slot, 'Hesap sürümü değişti')
+    assert.equal(live.versionContext.slot, pinned.versionContext.slot, 'The account version changed')
     assert.equal(live.versionContext.blockOffset, pinned.versionContext.blockOffset)
   } else assert.equal(live, null)
   if (target !== address) assert.equal(await optionalAccount(target), null)
@@ -197,7 +197,7 @@ export async function prepare(id, dataOnly) {
     const { locallyExecuted } = await query.getHeight({}, timeout)
     return instruction(id, freshProof(bytes, locallyExecuted))
   }
-  console.log('Önizleme', id, scenario(id).label, 'trace-a', payer, 'bakiye', String(a.meta.balance))
+  console.log('Preview', id, scenario(id).label, 'trace-a', payer, 'balance', String(a.meta.balance))
   console.log(preview(id))
 }
 
@@ -206,7 +206,7 @@ export function saveVerified(row) {
   const body = json(row) + '\n'
   if (existsSync(file(row.id))) assert.equal(readFileSync(file(row.id), 'utf8'), body)
   else writeFileSync(file(row.id), body, { flag: 'wx' })
-  console.log('Doğrulandı', row.id, row.before, '→', row.after, row.event)
+  console.log('Verified', row.id, row.before, '→', row.after, row.event)
 }
 
 if (import.meta.main) {
@@ -216,7 +216,7 @@ if (import.meta.main) {
   scenario(id)
   if (args[0] === payer) args.shift()
   assert.ok(dataOnly || (process.argv.length >= 4 && mode === 'prepare' && !args.length) || (mode === 'verify' && args.length === 1),
-    'prepare ADIM veya verify ADIM ts…')
+    'prepare STEP or verify STEP ts…')
   await installed()
   if (dataOnly) console.log((await prepare(id, true)).toString('hex'))
   else if (mode === 'prepare') await prepare(id, false)

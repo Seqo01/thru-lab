@@ -47,7 +47,7 @@ try {
     const first = BigInt(read('getheight').getheight.finalized)
     await delay(1500)
     const last = (await query.getHeight({}, timeout)).finalized
-    assert.ok(last > first, 'Kesinleşmiş slot ilerlemedi')
+    assert.ok(last > first, 'The finalized slot did not advance')
     console.log({ versions, first, last })
 
     for (const address of [MANAGER_PROGRAM_ADDRESS, ABI_MANAGER_PROGRAM_ADDRESS,
@@ -56,7 +56,7 @@ try {
       const account = await optionalAccount(address)
       const flags = account?.meta?.flags
       assert.ok(flags?.isProgram && !flags.isDeleted && !flags.isCompressed && !flags.isEphemeral, address)
-      console.log('Yönetim programı', address, account.meta.dataSize)
+      console.log('Management program', address, account.meta.dataSize)
     }
     const result = await inspect(files)
     console.log(result)
@@ -64,18 +64,18 @@ try {
       if (mode === 'installed') {
         assert.equal(account.status, 'present')
         assert.equal(account.bytesMatch, true)
-      } else assert.equal(account.status, 'missing', 'Adres kullanımda veya kurulum yarım')
+      } else assert.equal(account.status, 'missing', 'Address in use or deployment incomplete')
     }
     for (const pair of buffers) {
       for (const address of [pair.metaAccountAddress, pair.bufferAccountAddress]) {
         await delay(600)
-        assert.ok(!(await optionalAccount(address)), 'Geçici hesap kullanımda: ' + address)
+        assert.ok(!(await optionalAccount(address)), 'Temporary account in use: ' + address)
       }
     }
     if (mode === 'check') {
       await delay(1500)
       const proof = await creationProof(program)
-      console.log('Program oluşturma kanıtı', proof.slot, proof.bytes.length)
+      console.log('Program creation proof', proof.slot, proof.bytes.length)
     }
     // This read consumes the full anonymous allowance. Retry it at most once.
     await delay(3000)
@@ -99,11 +99,11 @@ try {
       if (result?.vmError === 0 && result.executionResult === 0n && result.userErrorCode === 0n)
         fees[tx.header.fee] = (fees[tx.header.fee] ?? 0) + 1
     }
-    console.log('Örnek', transactions.length, transactions.at(-1).slot, transactions[0].slot,
-      'başarılı işlemlerde ücret dağılımı', fees)
-    if (!fees[0]) console.warn('Örnekte başarılı sıfır ücretli işlem yok, ücretleri inceleyin')
+    console.log('Sample', transactions.length, transactions.at(-1).slot, transactions[0].slot,
+      'fee distribution for successful transactions', fees)
+    if (!fees[0]) console.warn('No zero-fee transactions succeeded in this sample. Review the fees.')
   }
-  console.log('Kontroller tamamlandı', mode)
+  console.log('Checks complete', mode)
 } finally {
   rmSync(home, { recursive: true, force: true })
 }

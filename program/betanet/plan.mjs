@@ -33,7 +33,7 @@ const negatives = [
 export const ids = [...steps.map((_, i) => String(i + 1)), ...negatives.map(n => n[0])]
 export function scenario(step) {
   const id = String(step)
-  assert.ok(ids.includes(id), 'Geçersiz test adımı')
+  assert.ok(ids.includes(id), 'Invalid test step')
   const [, tag, operand, error, target] = negatives.find(n => n[0] === id) ??
     [id, ...steps[Number(id) - 1].slice(0, 2), 0, address]
   const label = operations[tag] + (tag === 5 ? '' : '(' + operand + ')')

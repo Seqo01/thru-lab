@@ -16,7 +16,7 @@ test('replay uses the documented C engine and public Betanet signatures', () => 
   assert.equal(new Set(rows.map((r) => r.signature)).size, 8)
   for (const row of rows) {
     assert.ok(report.includes(row.signature))
-    assert.ok(report.includes(row.slot) || report.includes(Number(row.slot).toLocaleString('tr-TR')))
+    assert.ok(report.includes(row.slot) || report.includes(Number(row.slot).toLocaleString('en-US')))
     assert.equal(row.program, rows[0].program)
     assert.equal(row.payer, rows[0].payer)
     assert.deepEqual(row.rw, rows[0].rw)

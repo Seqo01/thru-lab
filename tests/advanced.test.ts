@@ -44,7 +44,7 @@ test('the case matches historical findings and stays outside the eight successfu
   ])
     assert.ok(doc.includes(value), value)
   for (const n of [f.slot, f.start, f.proof, f.firstRoot, f.cu])
-    assert.ok(doc.includes(n.toLocaleString('tr-TR')))
+    assert.ok(doc.includes(n.toLocaleString('en-US')))
   assert.equal(f.slot - f.start, 3)
   assert.equal(f.slot - f.proof, 464)
   assert.equal(f.firstRoot - f.proof, 208)

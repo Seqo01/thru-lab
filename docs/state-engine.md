@@ -1,6 +1,6 @@
 # Thru Trace state engine
 
-[Faz 2B doğrulama kaydı](runtime-validation.md) doğrudan çağrı adaptörünü SDK başlıklarıyla sınayan çevrimdışı testleri ve henüz doğrulanmayan ThruVM davranışlarını ayırır. Test işlevleri geri alma uygulamaz.
+The [Phase 2B validation report](runtime-validation.md) covers offline tests of the direct-call adapter against the SDK headers and identifies ThruVM behavior that remained unverified. The test doubles do not implement rollback.
 
 Phase 2A provides an offline deterministic calculation and a direct-call C adapter for Thru. No program address, network account, transaction or benchmark exists for this implementation. The Phase 1 inspector and original simulation do not depend on this code.
 
@@ -105,6 +105,6 @@ References include the [C quickstart](https://thru.org/docs/program-development/
 
 ## Before any deployment
 
-[Ubuntu doğrulamasında](ubuntu-handoff.md) resmî SDK ile derleme, CLI ABI analizi ve bağlı ELF giriş adresi denetimi tamamlandı. ThruVM üzerinde hesap oluşturma kanıtı, yetkisiz çağrı, hatalı sahiplik, bozuk kanıt, yanlış hesap sırası, kaynak tükenmesi ve geri alma senaryoları hâlâ sınanmalı. Gerçek hesap ve olay baytlarının ABI ile çözümlenmesi de bekliyor.
+[Ubuntu validation](ubuntu-handoff.md) covered the official SDK build, CLI ABI analysis and the entry point of the linked ELF. At that stage, ThruVM tests were still pending for account creation proofs, unauthorized calls, incorrect ownership, malformed proofs, incorrect account ordering, resource exhaustion and rollback. Decoding actual account and event bytes with the ABI was also pending.
 
 A later, separately authorized deployment would require a program seed, funded payer, deployment credentials and a fresh proof for each new state account. No values or costs are assumed. Before multicall experiments, design an explicit CPI authorization policy and decode the callee's instruction buffer. Do not simply remove the top-level guard.

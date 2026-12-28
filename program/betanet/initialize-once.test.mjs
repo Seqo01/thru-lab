@@ -36,14 +36,14 @@ test('only incomplete public reads may repeat, never a rejected transaction', as
     assert.equal(step, '1')
     reads++
     if (reads === 1) throw Object.assign(Error(), { code: 5 })
-    if (reads === 2) assert.ok(false, 'Kesinleşme bekleniyor')
+    if (reads === 2) assert.ok(false, 'Waiting for finalization')
     return { value: 9n }
   }, pause)
   assert.equal(row.value, 9n)
   assert.equal(reads, 3)
   await assert.rejects(confirm(signature, async () => {
     reads++
-    assert.equal(-765, 0, 'VM işlemi reddetti')
-  }, pause), /VM işlemi reddetti/)
+    assert.equal(-765, 0, 'The VM rejected the transaction')
+  }, pause), /The VM rejected the transaction/)
   assert.equal(reads, 4)
 })

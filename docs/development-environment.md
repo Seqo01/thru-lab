@@ -1,31 +1,31 @@
 # C development environment
 
-## Ubuntu 24.04 · Faz 2A · 23 Aralık 2026
+## Ubuntu 24.04 · Phase 2A · 23 December 2026
 
-Bu Ubuntu kopyası için [güncel sonuçlara ve tekrar çalıştırma adımlarına](ubuntu-handoff.md) bakın. Aşağıdaki 22 Aralık kaydı önceki Windows ortamına aittir.
+See the [Ubuntu results and reproduction steps](ubuntu-handoff.md) for this checkout. The 22 December entry below covers the previous Windows environment.
 
-### Ubuntu kurulumu
+### Ubuntu setup
 
-Ubuntu 24.04.5 LTS, x86-64, glibc 2.39 ve ext4 doğrulandı. [Thru DevKit](https://thru.org/docs/program-development/setting-up-thru-devkit/) Linux C araç zinciri için x86-64 ve glibc 2.38 veya üzerini istiyor. GMP, MPFR, MPC ve zlib zaten kuruluydu. Proje Node.js 24 veya üzerini kullanıyor.
+The build environment ran Ubuntu 24.04.5 LTS on x86-64 with glibc 2.39 and ext4. The [Thru DevKit](https://thru.org/docs/program-development/setting-up-thru-devkit/) requires x86-64 and glibc 2.38 or later for the Linux C toolchain. GMP, MPFR, MPC and zlib were already installed. The project uses Node.js 24 or later.
 
-Bu makinede `sudo` parola gerektirdi. Ubuntu arşivindeki paketler APT ile indirildi ve `dpkg-deb -x` ile proje içindeki `.qa/ubuntu/host` dizinine açıldı. Sistem paketi ve kabuk profili değiştirilmedi. GNU Make 4.3, GCC 13.3.0, Git 2.43.0, Clang ve LLD 18.1.3 kullanıldı. GCC'nin yerel dizinine `cpp-13-x86-64-linux-gnu` paketindeki `cc1` de eklendi.
+Because `sudo` required a password on this machine, the setup used APT to download packages from the Ubuntu archive and `dpkg-deb -x` to extract them into `.qa/ubuntu/host` within the project. System packages and shell profiles remained unchanged. The build used GNU Make 4.3, GCC 13.3.0, Git 2.43.0, Clang and LLD 18.1.3. The local GCC installation also included the `cpp-13-x86-64-linux-gnu` package’s `cc1` executable.
 
-[Node.js 24.24.0](https://nodejs.org/dist/v24.24.0/) Linux x64 arşivi yayımlanan SHA-256 ile karşılaştırıldı. npm 11.21.3 ile proje kilit dosyası kullanıldı. CLI ve SDK sürümleri projedeki `@thru/sdk` 0.5.7 ile eşleştirildi. [Thru v0.5.7 sürüm kaydındaki](https://api.github.com/repos/Unto-Labs/thru/releases/tags/v0.5.7) arşivler için kullanılan SHA-256 değerleri aşağıdadır.
+The Linux x64 archive for [Node.js 24.24.0](https://nodejs.org/dist/v24.24.0/) matched its published SHA-256 digest. npm 11.21.3 used the project lockfile. The CLI and SDK versions matched the project’s `@thru/sdk` version 0.5.7. The table lists the SHA-256 digests used to verify the [Thru v0.5.7 release archives](https://api.github.com/repos/Unto-Labs/thru/releases/tags/v0.5.7).
 
-| Arşiv | SHA-256 |
+| Archive | SHA-256 |
 | --- | --- |
 | `thru-cli-Linux-x86_64-v0.5.7.tar.gz` | `7912038896c5d40710ffbbeebe01032c09a15fe9419d2dd760c95ff762b63b3a` |
 | `thru-program-sdk-c-v0.5.7.tar.gz` | `8f1da0ac3298bd7f838586576f7ea1670c0d48e68f52f30d004a9c45b45d05c3` |
 | `thru-toolchain-Linux-x86_64-v0.5.7.tar.gz` | `7470160d3714dce1e0e7836d02aabaab24666845b8eb2400d4a0455d5595833a` |
 
-CLI dosyası `.qa/ubuntu/bin` altına, SDK ve araç zinciri ise arşivlerin ilk dizin katmanı çıkarılarak `.qa/ubuntu/sdk/c` ve `.qa/ubuntu/sdk/toolchain` altına açılır. [CLI kaynak kodundaki](https://github.com/Unto-Labs/thru/blob/v0.5.7/rpc/cli/crates/thru-core/src/commands/dev/sdk.rs) SDK derlemesinin yerel karşılığı proje kökünden çalıştırılır.
+Extract the CLI into `.qa/ubuntu/bin`. Strip the top-level directory from each of the SDK and toolchain archives and extract them into `.qa/ubuntu/sdk/c` and `.qa/ubuntu/sdk/toolchain` respectively. Run the local equivalent of the [CLI’s SDK build](https://github.com/Unto-Labs/thru/blob/v0.5.7/rpc/cli/crates/thru-core/src/commands/dev/sdk.rs) from the repository root.
 
 ```bash
 source .qa/ubuntu/env.sh
 make -C .qa/ubuntu/sdk/c BASEDIR="$PWD/.qa/ubuntu/sdk/c/" BUILDDIR=thru-sdk all lib include
 ```
 
-`.qa/` sürüm kontrolü dışındadır. Bu makinedeki `env.sh` dosyasının karşılığı proje kökünde şöyledir.
+Git ignores `.qa/`. To reproduce the local `env.sh` settings, run these commands from the repository root.
 
 ```bash
 root="$PWD/.qa/ubuntu"
@@ -37,9 +37,9 @@ export RISCV_SYSROOT="$RISCV_TOOLCHAIN_ROOT/picolibc/thruvm"
 export WASI_FLAGS="--sysroot=$root/host/usr"
 ```
 
-Ubuntu Clang 18, denetimli 64 bit çarpma için `__multi3` çağrısı üretiyor. [host.mk](../program/host.mk) bağımsız WASM hedefine yalnızca gereken derleyici yordamlarını ekler. Ubuntu paketi `libclang-rt-18-dev-wasm32` bu arşivi WASI dizinine koyuyor. Test, bağımsız modülün dışarıdan hiçbir işlev almadığını kontrol eder. Ayrı `wasi` hedefi ise C testlerini `wasi-libc` ile derler ve Node'un deneysel WASI desteğiyle çalıştırır.
+Ubuntu Clang 18 emits a call to `__multi3` for checked 64-bit multiplication. [host.mk](../program/host.mk) links only the required compiler routines into the standalone WASM target. The Ubuntu `libclang-rt-18-dev-wasm32` package places the archive in the WASI directory. The test verifies that the standalone module imports no functions. The separate `wasi` target builds the C tests with `wasi-libc` and runs them using Node’s experimental WASI support.
 
-## Önceki ortamın kaydı
+## Previous development environment
 
 **Phase 2A · 22 December 2026** · Windows x64, OS build 26300. [State engine and ABI](state-engine.md)
 
@@ -146,7 +146,7 @@ Use a user-writable npm prefix. Check the installed DevKit release before relyin
 
 ### Linux verification and build
 
-Bu örnek [standart DevKit kurulumunu](https://thru.org/docs/sdks/c-reference/build-integration/) kullanır. Proje içindeki kurulum için [Ubuntu devir belgesini](ubuntu-handoff.md) izleyin.
+This example uses the [standard DevKit installation](https://thru.org/docs/sdks/c-reference/build-integration/). For a project-local setup, follow the [Ubuntu handoff guide](ubuntu-handoff.md).
 
 ```bash
 export THRU_C_SDK_DIR="$HOME/.thru/sdk/c/thru-sdk"

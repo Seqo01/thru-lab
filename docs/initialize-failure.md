@@ -1,61 +1,61 @@
-# Faz 2D · İlk Initialize(9) neden durdu?
+# Phase 2D · Why did the first Initialize(9) fail?
 
-[Betanet işlem kaydı](https://scan.thru.org/tx/tsVBsCrTASuj4pTMMpgtN7-i3rOYOxzsMeMLJB98AijhcQoyc05nbEqFeP-R889sxgM-9tAuMVrbO5IYOMg9UHBx3C?network=betanet) · zincir 2 · slot 12.475.134 · blok ofseti 168.
+[Betanet transaction](https://scan.thru.org/tx/tsVBsCrTASuj4pTMMpgtN7-i3rOYOxzsMeMLJB98AijhcQoyc05nbEqFeP-R889sxgM-9tAuMVrbO5IYOMg9UHBx3C?network=betanet) · chain 2 · slot 12,475,134 · block offset 168.
 
-**Kesin bulgu** — Program `tsys_account_create` çağrısından sıfır dışında bir değer aldı ve `TRACE_CREATE_FAILED` ile geri döndü. [C kodu](../program/trace/program.c#L65) alt kodu kaybettiği için makbuz tek başına hangi syscall hatasının oluştuğunu göstermiyor.
+**Confirmed finding** — The program received a nonzero return value from `tsys_account_create` and reverted with `TRACE_CREATE_FAILED`. The [C code](../program/trace/program.c#L65) discards the underlying error code, so the receipt alone cannot identify the syscall error.
 
-**En güçlü açıklama** — Eski önizleme akışı kanıtı önceden alıp işlem verisine sabitliyordu. CLI çalışırken yeni başlangıç slotu seçti, fakat opak hex içindeki kanıtı yenilemedi. Bu denemede kanıt CLI başlangıcında 461, yürütmede 464 slot gerideydi. Başlangıçtan yürütmeye yalnızca 3 slot geçti. `expiry_after = 100` işlemin ömrüdür. Süresini artırmak eski kanıtı yenilemez.
+**Most likely explanation** — The old preview flow fetched the proof in advance and embedded it in the instruction data. At execution time, the CLI selected a new start slot but left the proof in the opaque hex payload unchanged. The proof was 461 slots old at the CLI start slot and 464 slots old at execution. Only 3 slots elapsed between those points. The `expiry_after = 100` setting controls transaction lifetime. Increasing it cannot refresh an old proof.
 
-## Makbuz ve kanıt
+## Receipt and proof
 
-| Alan | Ölçüm |
+| Field | Observation |
 |---|---|
-| İmza | `tsVBsCrTASuj4pTMMpgtN7-i3rOYOxzsMeMLJB98AijhcQoyc05nbEqFeP-R889sxgM-9tAuMVrbO5IYOMg9UHBx3C` |
-| Kanıt slotu | 12.474.670 |
-| İşlem başlangıcı | 12.475.131 |
-| Yürütme | 12.475.134 · kanıt slotundan yaklaşık 107,9 saniye sonra |
-| Yürütme slotuna sabitlenmiş GetStateRoots | 12.474.878–12.475.134 arası 257 kök. Kanıt bu aralığın 208 slot gerisinde. |
-| Başlık | Ham gövdede zincir 2, SDK çözümünde 2. RPC’nin ayrı header alanı 0 döndü. |
-| VM / program | `-765 VM_REVERT`, hata program dizini 1, `user_error_code = 15` |
-| Yürütme | `0xfffffffffffffffc` → işaretli i64 `-4 SIGFAULT` |
-| Gerçek tüketim | 36.468 CU, 1 MU, 0 SU. Talepler sırasıyla 1.000.000, 64, 1. |
-| Bakiye ve nonce | Ücret 0, 10.000 → 10.000 ham birim, nonce 1 → 2 |
-| Kalıcı sonuç | Slot 12.475.133 ve 12.475.134'te durum hesabı yok. İnceleme sırasında güncel okumada da yok. Olay sayısı 0. |
+| Signature | `tsVBsCrTASuj4pTMMpgtN7-i3rOYOxzsMeMLJB98AijhcQoyc05nbEqFeP-R889sxgM-9tAuMVrbO5IYOMg9UHBx3C` |
+| Proof slot | 12,474,670 |
+| Transaction start | 12,475,131 |
+| Execution | 12,475,134 · approximately 107.9 seconds after the proof slot |
+| GetStateRoots pinned to the execution slot | 257 roots spanning 12,474,878–12,475,134. The proof predates the start of this range by 208 slots. |
+| Header | The raw body encoded chain ID 2 and the SDK decoded it as 2. The separate RPC header field returned 0. |
+| VM / program | `-765 VM_REVERT`, error program index 1, `user_error_code = 15` |
+| Execution result | `0xfffffffffffffffc` → signed i64 `-4 SIGFAULT` |
+| Actual usage | 36,468 CU, 1 MU, 0 SU. Requested limits were 1,000,000, 64 and 1 respectively. |
+| Balance and nonce | Fee 0, balance 10,000 → 10,000 raw units, nonce 1 → 2 |
+| Persistent effects | The state account was absent at slots 12,475,133 and 12,475,134 and on the latest read during the investigation. Event count was 0. |
 
-[QueryService](https://thru.org/docs/api-ref/grpc/services/query-service/) ile tarihsel okumalar yapıldı. [SDK 0.5.7 protokolü](https://github.com/Unto-Labs/thru/blob/v0.5.7/proto/thru/services/v1/query_service.proto#L1038) yeniden yürütmeye yönelik bu kök aralığını tanımlar. RPC’nin döndürdüğü aralık tek başına doğrulayıcının kesin kabul sınırını veya syscall dönüş kodunu kanıtlamaz. `INVALID_PROOF_SLOT (-33)` en kuvvetli adaydır. Kimlikli iz gelmeden alt kod açık kalır.
+Historical reads used [QueryService](https://thru.org/docs/api-ref/grpc/services/query-service/). The [SDK 0.5.7 protocol](https://github.com/Unto-Labs/thru/blob/v0.5.7/proto/thru/services/v1/query_service.proto#L1038) defines this range of roots for re-execution. The range returned by RPC alone cannot establish the validator’s exact acceptance window or the syscall return code. The leading candidate is `INVALID_PROOF_SLOT (-33)`. Confirming the code requires an authenticated trace.
 
-## Baytlar ve yetki
+## Transaction bytes and authorization
 
-SDK `verifyWithDomain` ile işlem gövdesinin son 64 baytındaki mevcut imza, gövdenin geri kalanı ve açık ödeyen adresi doğrulandı. İşlemin hesap sırası [SDK hesap dizinleriyle](https://github.com/Unto-Labs/thru/blob/v0.5.7/web/packages/sdk/thru-ts-client-sdk/domain/transactions/execution-errors.ts) eşleşti.
+The SDK’s `verifyWithDomain` verified the existing signature in the final 64 bytes against the rest of the transaction body and the fee payer’s public address. The account order matched the [SDK account indices](https://github.com/Unto-Labs/thru/blob/v0.5.7/web/packages/sdk/thru-ts-client-sdk/domain/transactions/execution-errors.ts).
 
-| Dizin | İşlev | Açık adres |
+| Index | Role | Public address |
 |---|---|---|
-| 0 | Ödeyen ve yetkili trace-a | `tawdcKEDG0u3Pkp3aZ1ycvpyLRe4uR5vU9qQVh2FXpiBud` |
-| 1 | Thru Trace programı | `taY3Tybs8MNSsHfJ1HNvLmz_0Vy7bCTHxzgudcueMDDh3V` |
-| 2 | Tek yazılabilir ek hesap | `tabNHj3TQvoy78DuLrhKwW7b0ImQEmudO-bUECRQgB8gH7` |
+| 0 | Fee payer and authority trace-a | `tawdcKEDG0u3Pkp3aZ1ycvpyLRe4uR5vU9qQVh2FXpiBud` |
+| 1 | Thru Trace program | `taY3Tybs8MNSsHfJ1HNvLmz_0Vy7bCTHxzgudcueMDDh3V` |
+| 2 | Only additional writable account | `tabNHj3TQvoy78DuLrhKwW7b0ImQEmudO-bUECRQgB8gH7` |
 
-Ek salt okunur hesap yok. SDK, kalıcı PDA adresini program ve ödeyenin 32 açık baytı ile aynı türetti. C girişindeki indeks, yazılabilirlik, yetki, PDA, yokluk ve kanıt boyutu denetimleri oluşturma çağrısından önce geçti. Dağıtım yetkilisinin imzası gerekmiyor.
+There were no additional read-only accounts. The SDK derived the same permanent PDA from the program address and the 32 bytes of the payer’s public key. The C entry point checked the index, writability, authority, PDA, account absence and proof size before calling account creation. All checks passed. The deployment authority’s signature was unnecessary.
 
-| Bayt aralığı | Hex | Anlam |
+| Byte range | Hex | Meaning |
 |---|---|---|
 | 0 | `01` | Initialize |
-| 1–2 | `0200` | Yazılabilir hesap 2 |
-| 3–10 | `0900000000000000` | u64 LE başlangıç 9 |
-| 11–14 | `68000000` | u32 LE kanıt boyutu 104 |
-| 15–22 | `2e59be0000000080` | Üst iki bit 2, alt 62 bit slot 12.474.670 |
-| 23–118 | 96 adet `00` | Yol bitleri ve iki yaprak alanı |
+| 1–2 | `0200` | Writable account 2 |
+| 3–10 | `0900000000000000` | Initial value 9, u64 LE |
+| 11–14 | `68000000` | Proof length 104, u32 LE |
+| 15–22 | `2e59be0000000080` | The upper two bits encode 2. The lower 62 bits encode slot 12,474,670. |
+| 23–118 | 96 repetitions of `00` | Path bits and two leaf fields |
 
-[Resmî kanıt biçimi](https://thru.org/docs/spec/accounts/account-compression/) ve yerel ABI ile çözümlendi. Aynı PDA ve tarihsel slotla yeniden üretilen kanıt, talimatın 104 baytlık son bölümüyle eşleşti. Yeniden kodlanan 119 baytın tamamı gerçek işlemle aynı. Sıfır dolu son bölüm geçersizlik kanıtı değildir.
+Decoding used the [official proof format](https://thru.org/docs/spec/accounts/account-compression/) and the local ABI. A proof regenerated for the same PDA and historical slot matched the final 104 bytes of the instruction. All 119 re-encoded bytes matched the submitted transaction. A zero-filled suffix alone does not establish that the proof was invalid.
 
-## Hata kodu katmanları
+## Interpreting the error codes
 
-- [protocol.h](../program/trace/protocol.h#L13) ve [trace.abi.yaml](../program/trace.abi.yaml#L195) içinde pozitif 15 uygulamanın `create_failed` kodudur. [SDK syscall tablosundaki](https://github.com/Unto-Labs/thru/blob/v0.5.7/sdks/rust/core/src/syscall.rs#L498) negatif `-15` ise hesap zaten var anlamına gelir. İşlemde bu alt kod gözlenmedi.
-- [SDK C sarmalayıcısı](https://github.com/Unto-Labs/thru/blob/v0.5.7/sdks/c/thru-sdk/c/tn_sdk_syscall.c#L59) `a7=4` ile [account_create](https://thru.org/docs/spec/vm/syscalls/account_create/) çağırır. Sonucu `a0` üzerinden döndürür. Dağıtılan ikilinin yerel ELF eşinde `0x3000e20` ecall, `0x30002a8` sıfır dışı dönüş dalı, `0x300032a` ise `li a0,15` komutudur. `tsdk_revert(15)` asıl alt kodun üzerine yazar.
-- [SDK yürütme kodları](https://github.com/Unto-Labs/thru/blob/v0.5.7/web/packages/sdk/thru-ts-client-sdk/domain/transactions/execution-errors.ts) uyarınca `-4` genel durma kodudur. Bu işlem veri yazma ve olay aşamasına ulaşmadı. Yazma sonrası geri alma henüz doğrulanmadı.
+- In [protocol.h](../program/trace/protocol.h#L13) and [trace.abi.yaml](../program/trace.abi.yaml#L195), positive 15 is the application’s `create_failed` code. In the [SDK syscall table](https://github.com/Unto-Labs/thru/blob/v0.5.7/sdks/rust/core/src/syscall.rs#L498), `-15` means the account already exists. The transaction did not reveal that underlying code.
+- The [SDK C wrapper](https://github.com/Unto-Labs/thru/blob/v0.5.7/sdks/c/thru-sdk/c/tn_sdk_syscall.c#L59) invokes [account_create](https://thru.org/docs/spec/vm/syscalls/account_create/) with `a7=4` and returns the result in `a0`. In the local ELF corresponding to the deployed binary, `0x3000e20` is the ecall, `0x30002a8` is the branch on a nonzero return value and `0x300032a` is the `li a0,15` instruction. The call to `tsdk_revert(15)` overwrites the underlying code.
+- The [SDK execution codes](https://github.com/Unto-Labs/thru/blob/v0.5.7/web/packages/sdk/thru-ts-client-sdk/domain/transactions/execution-errors.ts) define `-4` as a general halt code. Execution stopped before the data write and event emission. Rollback after a write remains unverified.
 
-## Yeniden inceleme ve kimlikli iz
+## Reproducing the investigation and requesting an authenticated trace
 
-Ubuntu proje kökünde aşağıdaki iki betik yalnızca okuma yapar. İlki tarihsel RPC ve ABI denetimidir. İkincisi [DebugReExecute](https://thru.org/docs/api-ref/grpc/services/debug-service/) üzerinden tek bir kesinleşmiş imzayı yeniden yürütür. CLI zaman aşımı kullanılmaz. Bu oturumdaki anonim çağrı kotaya takıldı. Kullanıcının SSH terminalindeki CLI denemesi zaman aşımına uğradı.
+Run these two read-only scripts from the Ubuntu project root. The first checks historical RPC data and the ABI. The second uses [DebugReExecute](https://thru.org/docs/api-ref/grpc/services/debug-service/) to replay one finalized transaction by signature, independently of the CLI timeout. The anonymous request hit the rate limit. The CLI attempt in the user’s SSH session timed out.
 
 ```bash
 # Run from the repository root
@@ -64,18 +64,18 @@ node program/betanet/diagnose-init.mjs
 node program/betanet/debug-init.mjs 180
 ```
 
-[Bağımsız iz betiği](../program/betanet/debug-init.mjs) mevcut `THRU_API_KEY` ortam değişkenini gerektirir. Anahtarı parametreye veya dosyaya koymayın. SDK isteğinin varsayılan zaman aşımı 180 saniyedir, 1–900 saniye seçilebilir. Sunucunun veya ağ geçidinin kendi sınırı daha kısa olabilir. Tam bellek dökümü ve hesap verisi istenmez. Betik kimlik bilgilerini, başlıkları ve ham RPC hatalarını yazdırmaz.
+The [standalone trace script](../program/betanet/debug-init.mjs) requires the `THRU_API_KEY` environment variable. Keep the key out of command arguments and files. The SDK request timeout defaults to 180 seconds and accepts 1–900 seconds. The server or gateway may enforce a shorter timeout. The request excludes full memory dumps and account data. It never prints credentials, headers or raw RPC errors.
 
-Dönen iz `program/build/betanet/init-debug-*/initialize.trace` altında yalnızca kullanıcı tarafından okunabilen yeni bir dosyada saklanır. Ayrıştırıcı, ELF'teki ecall ile dal arasındaki komutları ve dalda `a0(10)` değerini arar. Eşleşme yoksa alt kod üretmez. `-33` görülürse geçersiz kanıt slotu doğrulanır. `-23` kanıt doğrulama hatası, `-22` bellek adresi veya `-16` türetilmiş adres hatası görülürse ilgili dal ayrıca incelenmelidir. Yalnızca durma anındaki yazmaçlar yeterli değildir.
+The script saves the trace to a new owner-readable file at `program/build/betanet/init-debug-*/initialize.trace`. The parser looks for the instructions between the ELF’s ecall and branch and reads `a0(10)` at the branch. It reports no underlying code if the sequence does not match. A return value of `-33` would confirm an invalid proof slot. Other possibilities require separate investigation, including `-23` for proof verification, `-22` for a memory address error and `-16` for a derived address error. Register values at the halt alone are insufficient.
 
-## Uygulanan düzeltme
+## Client fix
 
-İstemci, ilk önizlemede kalıcı hex üretmeyi bıraktı. [Plan](../program/betanet/plan.mjs) tek bir Bash komutunu inceleme için yazdırır. Gelecekte elle çalıştırıldığında [init-data](../program/betanet/integration.mjs) kurulum ve hesap durumunu tekrar kontrol edip en son kanıtı alır. RPC slotu ile başlığın slotu aynı olmalı. İstemci ileri tarihli veya son yerel yürütme yüksekliğinden 32 slottan fazla geri kalmış kanıtı reddeder. Bu 32 slot proje güvenlik payıdır. Komut veri üretemezse CLI çağrılmaz. İmzalama sonrasında ağ gecikmesi yine mümkündür.
+The initial preview no longer generates a fixed hex payload. The [plan](../program/betanet/plan.mjs) prints a single Bash command for review. When run manually, [init-data](../program/betanet/integration.mjs) rechecks the deployment and account state, then fetches the latest proof. The RPC slot must match the proof header slot. The client rejects proofs from the future or more than 32 slots behind the latest local execution height. This 32-slot margin is a project safeguard. If data generation fails, the CLI never runs. Network delays can still occur after signing.
 
-İlk aşamada program veya ABI yükseltmesi önerilmiyor. [Sonuç denetimi](../program/betanet/integration.mjs) de doğrudan C revert için genel `-4` değerini ve uygulama kodunu ayrı okur. Olumsuz denemeler canlı olarak sınanmadı. Yeni işlem gönderilmedi. Eski hex tekrar kullanılmamalı.
+The initial recommendation was to keep the deployed program and ABI unchanged. [Result verification](../program/betanet/integration.mjs) now reads the generic `-4` result and the application code separately for direct C reverts. No live negative tests ran and no new transaction was submitted during this investigation. Never reuse the old hex payload.
 
 ```bash
 node --test program/betanet/*.test.mjs
 ```
 
-On çevrimdışı test ve dört yerel C adaptör testi geçti. İz ayrıştırıcısındaki örnek `-33` sentetiktir. Canlı tarihsel denetim ve taze kanıt üretimi geçti. Gerçek kimlikli iz ve yeni Initialize sonucu henüz yok.
+Ten offline tests and four local C adapter tests passed. The `-33` example in the trace parser test is synthetic. The live historical checks and fresh proof generation passed. At the time of this investigation, neither an authenticated trace nor a new Initialize result was available.

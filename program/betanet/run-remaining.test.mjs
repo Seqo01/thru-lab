@@ -67,8 +67,8 @@ function fixture() {
     report: async () => {
       state.reports++
       const md = markdown(rows[0], rows, rows[0])
-      assert.match(md, /değer 77, sayaç 7/)
-      assert.match(md, /Yedi işlemin toplamı 35 CU ve 0 ham birim/)
+      assert.match(md, /value 77, counter 7/)
+      assert.match(md, /The seven transactions used 35 CU and cost 0 raw units/)
       return rows
     },
   }

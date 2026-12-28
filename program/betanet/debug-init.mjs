@@ -46,13 +46,13 @@ export async function replay(client, timeoutMs) {
 async function main() {
   const key = process.env.THRU_API_KEY?.trim()
   if (!isValidThruApiKey(key)) {
-    console.error('Geçerli THRU_API_KEY gerekli. İstek yapılmadı.')
+    console.error('A valid THRU_API_KEY is required. No request was sent.')
     process.exitCode = 2
     return
   }
   const seconds = Number(process.argv[2] ?? 180)
   if (!Number.isInteger(seconds) || seconds < 1 || seconds > 900 || process.argv.length > 3) {
-    console.error('Süre saniye olarak 1–900 aralığında olmalı.')
+    console.error('The timeout must be between 1 and 900 seconds.')
     process.exitCode = 2
     return
   }
@@ -64,18 +64,18 @@ async function main() {
   mkdirSync(root, { recursive: true })
   const file = join(mkdtempSync(join(root, 'init-debug-')), 'initialize.trace')
   writeFileSync(file, trace, { flag: 'wx', mode: 0o600 })
-  console.log('İz dosyası', file)
+  console.log('Trace file', file)
   const result = createReturn(trace)
-  if (result) console.log('account_create dönüşü', result.code, result.name)
-  else console.log('Dönüş kodu otomatik ayrıştırılamadı. İzde account_create sonrası a0 (x10) incelenmeli.')
+  if (result) console.log('account_create returned', result.code, result.name)
+  else console.log('Could not parse the return code. Inspect a0 (x10) after account_create in the trace.')
 }
 
 if (import.meta.main) {
   main().catch(error => {
     // Never print raw SDK errors, headers, environment or the response body.
     const code = Number.isInteger(error?.code) ? error.code : undefined
-    console.error('İz alınamadı.', code === 4 ? 'RPC zaman aşımı' : code === 8 ? 'RPC kotası' :
-      code === 16 || code === 7 ? 'RPC erişimi reddedildi' : 'Yanıt veya dosya hatası', code ?? '')
+    console.error('Could not retrieve the trace.', code === 4 ? 'RPC timeout' : code === 8 ? 'RPC quota exceeded' :
+      code === 16 || code === 7 ? 'RPC access denied' : 'Response or file error', code ?? '')
     process.exitCode = 1
   })
 }
